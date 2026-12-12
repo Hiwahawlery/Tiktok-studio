@@ -188,6 +188,9 @@
             <h2 class="font-bold text-sm text-zinc-900 dark:text-white">Media Input & Algorithmic Strategy</h2>
           </div>
           <div class="flex items-center gap-2">
+            <span id="vision-mode-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35">
+              🟠 Set AIza... Key to Read Video
+            </span>
             <span id="cache-badge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
               ⚡ Instant Cache Hit
             </span>
@@ -534,13 +537,13 @@
       <!-- Video Keyframe Filmstrip -->
       <div id="cover-filmstrip-wrap" class="hidden space-y-1.5">
         <div class="flex items-center justify-between text-[11px]">
-          <span class="text-zinc-500 dark:text-zinc-400 font-medium">Extracted Keyframes</span>
+          <span class="text-zinc-500 dark:text-zinc-400 font-medium">5 Extracted Video Keyframes</span>
           <button id="use-ai-pick-btn" type="button" class="hidden text-[11px] font-semibold text-teal-700 dark:text-tiktokCyan hover:underline flex items-center gap-1">
             <i data-lucide="sparkles" class="w-3 h-3"></i>
             <span>Use AI Best Frame</span>
           </button>
         </div>
-        <div id="cover-filmstrip" class="grid grid-cols-3 gap-2"></div>
+        <div id="cover-filmstrip" class="grid grid-cols-5 gap-1.5"></div>
       </div>
 
       <!-- Segmented Inspector Tabs -->
@@ -875,6 +878,7 @@
         imagePreview: $('image-preview'),
         videoPreview: $('video-preview'),
         changeMediaBtn: $('change-media-btn'),
+        visionModeBadge: $('vision-mode-badge'),
         mediaStatusBadge: $('media-status-badge'),
         cacheBadge: $('cache-badge'),
 
@@ -1890,8 +1894,8 @@
       }
 
       async function extractParallelKeyframes(file, duration) {
-        const ratios = [0.1, 0.5, 0.9];
-        const labels = ['Start (10%)', 'Middle (50%)', 'End (90%)'];
+        const ratios = [0.05, 0.25, 0.5, 0.75, 0.95];
+        const labels = ['5%', '25%', '50%', '75%', '95%'];
 
         const framePromises = ratios.map((ratio, idx) => {
           return new Promise((resolve) => {
@@ -1908,7 +1912,7 @@
             };
 
             v.onseeked = () => {
-              const captured = captureDownscaledBase64(v, 768, 0.82);
+              const captured = captureDownscaledBase64(v, 768, 0.84);
               const fullFrame = captureDownscaledBase64(v, 1080, 0.92);
               URL.revokeObjectURL(blobUrl);
 
@@ -1965,8 +1969,8 @@
           btn.className = `relative aspect-video rounded-lg overflow-hidden border ${isAiPick ? 'border-tiktokCyan ring-1 ring-tiktokCyan/50' : 'border-zinc-700 hover:border-tiktokCyan'} transition focus:outline-none`;
           btn.innerHTML = `
             <img src="${frame.dataUrl}" alt="${frame.label}" class="w-full h-full object-cover" />
-            <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/80 text-[9px] font-semibold text-zinc-200">${frame.label.split(' ')[0]}</span>
-            ${isAiPick ? '<span class="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-tiktokCyan text-[8px] font-black text-zinc-950 uppercase">AI Pick</span>' : ''}
+            <span class="absolute bottom-0.5 left-0.5 px-1 rounded bg-black/80 text-[8px] font-semibold text-zinc-200">${frame.label}</span>
+            ${isAiPick ? '<span class="absolute top-0.5 right-0.5 px-1 rounded bg-tiktokCyan text-[7px] font-black text-zinc-950 uppercase">AI</span>' : ''}
           `;
           btn.addEventListener('click', () => {
             state.cover.bgImage = frame.image;
@@ -1976,7 +1980,7 @@
           els.coverFilmstrip.appendChild(btn);
         });
 
-        const bestFrame = state.keyframes.find((f) => f.idx === state.aiBestFrameIndex) || state.keyframes[1] || state.keyframes[0];
+        const bestFrame = state.keyframes.find((f) => f.idx === state.aiBestFrameIndex) || state.keyframes[2] || state.keyframes[0];
         if (bestFrame) {
           state.cover.bgImage = bestFrame.image;
           invalidateBgCache();
@@ -2265,7 +2269,7 @@
         const parsed = JSON.parse(cleaned);
 
         const rawBestIdx = Number(parsed.bestFrameIndex);
-        const bestFrameIndex = Number.isInteger(rawBestIdx) && rawBestIdx >= 0 && rawBestIdx <= 2 ? rawBestIdx : 1;
+        const bestFrameIndex = Number.isInteger(rawBestIdx) && rawBestIdx >= 0 && rawBestIdx <= 4 ? rawBestIdx : 2;
 
         const clampPct = (v, fallback) => Math.min(99, Math.max(40, Number(v) || fallback));
 
@@ -2328,6 +2332,12 @@
         const hasValidKey = isValidGeminiApiKey(currentKey);
         const cacheKey = `${state.mediaHash}|${lang}|${tone}|${algoGoal}|${notes}|${hasValidKey ? 'ai' : 'smart'}`;
 
+        if (!hasValidKey) {
+          els.apiKeyModal.classList.remove('hidden');
+          showToast('Paste your free "AIza..." Gemini API key so the AI can watch & read your video!', 'error');
+          return;
+        }
+
         if (aiCache.has(cacheKey)) {
           els.cacheBadge.classList.remove('hidden');
           renderViralKit(aiCache.get(cacheKey));
@@ -2339,40 +2349,25 @@
         els.generateBtn.disabled = true;
         els.genIcon.classList.add('hidden');
         els.genSpinner.classList.remove('hidden');
-        els.genBtnLabel.textContent = 'Computing TikTok FYP Algebra...';
+        els.genBtnLabel.textContent = 'AI Vision Reading Video Frames...';
 
         els.resultsEmpty.classList.add('hidden');
         els.resultsPanel.classList.add('hidden');
         els.resultsSkeleton.classList.remove('hidden');
 
-        // If no valid "AIza..." Gemini key is set yet, immediately generate via Smart Visual & Context Engine
-        if (!hasValidKey) {
-          const smartKit = buildLocalVisualViralKit(lang, tone, algoGoal, notes);
-          aiCache.set(cacheKey, smartKit);
-          renderViralKit(smartKit);
-          els.generateBtn.disabled = false;
-          els.genIcon.classList.remove('hidden');
-          els.genSpinner.classList.add('hidden');
-          els.genBtnLabel.textContent = 'Run TikTok Algorithm & Viral Kit';
-          showToast('Generated Algorithmic Kit! (Add an "AIza..." key in Set API Key for deep AI vision)', 'info');
-          return;
-        }
-
         const prompt = `
-You are an elite TikTok For-You-Page (FYP) Algorithm Engineer & Viral Content Architect.
-Inspect the provided ${state.mediaType === 'video' ? '3 chronological keyframes (index 0 = Start 10%, index 1 = Middle 50%, index 2 = End 90%) from a TikTok video' : 'image for a TikTok post'}.
+You are an elite TikTok For-You-Page (FYP) Algorithm Engineer & Multimodal Vision Analyst.
+Carefully inspect the provided ${state.mediaType === 'video' ? '5 chronological keyframes (5%, 25%, 50%, 75%, 95%) extracted from a TikTok video' : 'image for a TikTok post'}.
 
-Apply TikTok's core recommendation algebra:
-- 3-Second Hook Retention Rate (stops thumb scroll immediately)
-- Completion Rate & Seamless Rewatch Loop Multiplier (110%+ watch time)
-- High-Velocity Engagement Signals (Comment-bait debates, Shares, Bookmarks/Saves)
-- TikTok Search Indexability (exact spoken/on-screen/caption keyword alignment)
+CRITICAL GROUNDING RULE:
+- Identify the EXACT objects, people, actions, setting/city/landmarks, text on screen, colors, mood, and story happening in these frames.
+- Every caption, hashtag, SEO phrase, pinned comment, and cover hook MUST directly reference what is actually visible in the video/image—NEVER write generic filler like "Stop scrolling for 3 seconds" or "#visualart".
 
 Creator Parameters:
 - Output Language: ${lang}
 - Content Tone: ${tone}
 - Primary Algorithm Optimization Goal: ${algoGoal}
-- Context / Niche Booster: ${notes || 'None — infer directly from the visual scene'}
+- Additional Creator Notes: ${notes || 'None — rely 100% on visual inspection of the frames'}
 
 Return a strict JSON object with:
 1. "viralScore": integer 1-100 composite FYP algorithm ranking score.
@@ -2381,23 +2376,23 @@ Return a strict JSON object with:
 4. "commentBaitScore": integer 40-99 predicting comment & save velocity.
 5. "searchSeoScore": integer 40-99 predicting TikTok Search discoverability.
 6. "bestPostingWindow": concise recommended posting time window (e.g., "7:30 PM – 10:30 PM Local").
-7. "bestFrameIndex": integer (0, 1, or 2) picking the highest-CTR cover keyframe (0 for single images).
-8. "visualSummary": concise 1-2 sentence audit of what is visible in the media.
-9. "retentionTip": 1 specific, tactical edit/loop formula in ${lang} tailored to "${algoGoal}".
-10. "pinnedComment": 1 high-converting pinned first comment in ${lang} engineered to trigger replies.
-11. "audioVibe": concise BPM, sound mood & beat-cut pacing advice in ${lang}.
-12. "seoKeywords": array of 5 high-intent TikTok Search SEO phrases in ${lang}.
-13. "captions": array of 3 algorithmic TikTok captions in ${lang} matching "${tone}" and "${algoGoal}":
+7. "bestFrameIndex": integer (0 to 4) picking the highest-CTR cover keyframe (0 for single images).
+8. "visualSummary": specific 2-sentence description of what is actually happening in the video/image.
+9. "retentionTip": 1 specific edit/loop formula in ${lang} referencing the exact visuals in this clip.
+10. "pinnedComment": 1 high-converting pinned first comment in ${lang} about the exact subject shown.
+11. "audioVibe": concise BPM, sound mood & beat-cut pacing advice in ${lang} matching the clip's energy.
+12. "seoKeywords": array of 5 high-intent TikTok Search SEO phrases in ${lang} describing the exact subject/scene.
+13. "captions": array of 3 specific TikTok captions in ${lang} about what is actually in the video/image:
    - Item 1: style = "3s Curiosity Hook"
    - Item 2: style = "Completion & Loop Story"
    - Item 3: style = "Search SEO Micro-Caption"
 14. "hashtags": object with 3 arrays (each tag starting with "#"):
    - "broad": 3 high-reach discovery tags
-   - "niche": 4 specific visual-topic tags
+   - "niche": 4 hyper-specific tags matching the exact objects/topic/place shown in the frames
    - "community": 3 high-intent audience tags
-15. "hooks": array of 4 paired cover hook objects in ${lang}, each with:
-   - "title": ultra-punchy 2-to-5-word cover headline
-   - "badge": short 1-to-2-word top pill badge (e.g., "PRO TIP", "PART 1", "MUST WATCH")
+15. "hooks": array of 4 specific cover hook objects in ${lang} tailored to what is shown in the frames, each with:
+   - "title": ultra-punchy 2-to-5-word cover headline about the video's subject
+   - "badge": short 1-to-2-word top pill badge
 `;
 
         const payload = {
@@ -2468,12 +2463,12 @@ Return a strict JSON object with:
           const kit = parseSafeGeminiJson(rawText);
           aiCache.set(cacheKey, kit);
           renderViralKit(kit);
-          showToast('TikTok FYP Algorithm & Viral Kit ready!', 'success');
+          showToast('AI Vision analyzed your video & built custom captions!', 'success');
         } catch (err) {
-          // Graceful automatic fallback to Smart Visual Engine so user ALWAYS gets captions & hashtags
-          const fallbackKit = buildLocalVisualViralKit(lang, tone, algoGoal, notes);
-          renderViralKit(fallbackKit);
-          showToast('Generated Smart Visual Kit! (Tip: Ensure your API key starts with "AIza...")', 'info');
+          els.resultsSkeleton.classList.add('hidden');
+          els.resultsEmpty.classList.remove('hidden');
+          els.apiKeyModal.classList.remove('hidden');
+          showToast('Gemini Vision API error — verify your "AIza..." key in Set API Key.', 'error');
         } finally {
           els.generateBtn.disabled = false;
           els.genIcon.classList.remove('hidden');
@@ -3029,17 +3024,26 @@ Return a strict JSON object with:
 
       // API Key Vault Modal
       function syncApiKeyBadge() {
-        const hasKey = Boolean(getActiveGeminiKey());
+        const hasValidKey = isValidGeminiApiKey(getActiveGeminiKey());
         if (els.apiKeyBtnLabel) {
-          els.apiKeyBtnLabel.textContent = hasKey ? 'API Key ✓' : 'Set API Key';
+          els.apiKeyBtnLabel.textContent = hasValidKey ? 'Gemini Vision ✓' : 'Set API Key';
+        }
+        if (els.visionModeBadge) {
+          if (hasValidKey) {
+            els.visionModeBadge.textContent = '🟢 Deep Gemini Vision Active';
+            els.visionModeBadge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35';
+          } else {
+            els.visionModeBadge.textContent = '🟠 Set AIza... Key to Read Video';
+            els.visionModeBadge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35';
+          }
         }
         if (els.apiKeyBtn) {
-          els.apiKeyBtn.classList.toggle('text-emerald-700', hasKey);
-          els.apiKeyBtn.classList.toggle('dark:text-emerald-300', hasKey);
-          els.apiKeyBtn.classList.toggle('border-emerald-500/40', hasKey);
-          els.apiKeyBtn.classList.toggle('text-amber-700', !hasKey);
-          els.apiKeyBtn.classList.toggle('dark:text-amber-300', !hasKey);
-          els.apiKeyBtn.classList.toggle('border-amber-500/40', !hasKey);
+          els.apiKeyBtn.classList.toggle('text-emerald-700', hasValidKey);
+          els.apiKeyBtn.classList.toggle('dark:text-emerald-300', hasValidKey);
+          els.apiKeyBtn.classList.toggle('border-emerald-500/40', hasValidKey);
+          els.apiKeyBtn.classList.toggle('text-amber-700', !hasValidKey);
+          els.apiKeyBtn.classList.toggle('dark:text-amber-300', !hasValidKey);
+          els.apiKeyBtn.classList.toggle('border-amber-500/40', !hasValidKey);
         }
       }
 
@@ -3055,12 +3059,16 @@ Return a strict JSON object with:
       });
       els.saveApiKeyBtn.addEventListener('click', () => {
         const val = els.apiKeyInput.value.trim();
+        if (val && !isValidGeminiApiKey(val)) {
+          showToast('Invalid key format: Gemini API keys must start with "AIza..." from aistudio.google.com/apikey', 'error');
+          return;
+        }
         try {
           localStorage.setItem(STORAGE_KEY_NAME, val);
         } catch (_) {}
         syncApiKeyBadge();
         els.apiKeyModal.classList.add('hidden');
-        showToast(val ? 'Gemini API key saved privately in browser!' : 'API key cleared.', 'success');
+        showToast(val ? 'Gemini Vision API key saved! Reading your video now...' : 'API key cleared.', 'success');
         if (val && state.aiVisualParts.length) runGeminiAnalysis();
       });
       els.clearApiKeyBtn.addEventListener('click', () => {
