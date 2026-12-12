@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TikTok AI Content Studio — Viral Kit & 9:16 Cover Designer</title>
+  <title>TikTok AI Content Studio v4.0 — Algorithmic Viral Engine & 9:16 Cover Studio</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter, Montserrat, Cairo (Arabic/Kurdish), Noto Sans SC (Chinese) -->
@@ -23,6 +23,7 @@
           },
           colors: {
             tiktokCyan: '#25F4EE',
+            tiktokCyanDark: '#00B8B0',
             tiktokRose: '#FE2C55',
             studioBg: '#09090B',
             studioCard: '#111115',
@@ -35,9 +36,10 @@
   </script>
   <style>
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #09090B; }
-    ::-webkit-scrollbar-thumb { background: #27272A; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #3F3F46; }
+    html.dark ::-webkit-scrollbar-track { background: #09090B; }
+    html.dark ::-webkit-scrollbar-thumb { background: #27272A; border-radius: 9999px; }
+    html:not(.dark) ::-webkit-scrollbar-track { background: #F4F4F5; }
+    html:not(.dark) ::-webkit-scrollbar-thumb { background: #D4D4D8; border-radius: 9999px; }
 
     .tiktok-btn {
       background: linear-gradient(135deg, #FE2C55 0%, #D91B42 100%);
@@ -56,42 +58,49 @@
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
-      background: #27272A;
       height: 5px;
       border-radius: 999px;
       outline: none;
     }
+    html.dark input[type="range"] { background: #27272A; }
+    html:not(.dark) input[type="range"] { background: #E4E4E7; }
+
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       width: 15px;
       height: 15px;
       border-radius: 50%;
-      background: #25F4EE;
+      background: #00D2C8;
       cursor: pointer;
       border: 2px solid #09090B;
       box-shadow: 0 0 8px rgba(37, 244, 238, 0.65);
     }
 
-    .phone-bezel {
+    html.dark .phone-bezel {
       box-shadow:
         0 0 0 1px rgba(255, 255, 255, 0.08),
         0 24px 60px -12px rgba(0, 0, 0, 0.85),
         0 0 40px -15px rgba(37, 244, 238, 0.18);
     }
+    html:not(.dark) .phone-bezel {
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.08),
+        0 20px 50px -12px rgba(15, 23, 42, 0.25);
+    }
   </style>
 </head>
-<body class="bg-studioBg text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-tiktokRose selection:text-white">
+<body class="bg-zinc-100 dark:bg-studioBg text-zinc-900 dark:text-zinc-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200 selection:bg-tiktokRose selection:text-white">
 
   <!-- Non-blocking Toast Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-studioBg/90 backdrop-blur-xl border-b border-studioBorder">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-15 py-3 flex items-center justify-between gap-3">
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-studioBg/90 backdrop-blur-xl border-b border-zinc-200 dark:border-studioBorder transition-colors">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <!-- Brand -->
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center relative overflow-hidden">
+        <div class="w-9 h-9 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-center relative overflow-hidden shrink-0">
           <div class="absolute -left-1 -top-1 w-5 h-5 bg-tiktokCyan/30 blur-md"></div>
           <div class="absolute -right-1 -bottom-1 w-5 h-5 bg-tiktokRose/30 blur-md"></div>
           <svg class="w-5 h-5 relative z-10" viewBox="0 0 24 24" fill="none">
@@ -102,51 +111,60 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="font-bold text-base sm:text-lg tracking-tight text-white">TikTok AI Content Studio</h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-tiktokCyan/10 text-tiktokCyan border border-tiktokCyan/30">
-              Pro v3.0
+            <h1 class="font-bold text-base sm:text-lg tracking-tight text-zinc-900 dark:text-white">TikTok AI Content Studio</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-teal-500/15 dark:bg-tiktokCyan/10 text-teal-700 dark:text-tiktokCyan border border-teal-500/30 dark:border-tiktokCyan/30">
+              Algorithm v4.0
             </span>
           </div>
-          <p class="text-[11px] text-zinc-400 hidden sm:block">Multimodal Vision Copywriter • Precision 1080×1920 Safe-Zone Cover Studio</p>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400 hidden sm:block">For-You-Page Ranking Engine • Retention & Loop Algebra • 1080×1920 Safe-Zone Studio</p>
         </div>
       </div>
 
       <!-- Header Actions -->
       <div class="flex items-center gap-2">
-        <button id="api-key-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-amber-300 border border-amber-500/40 transition flex items-center gap-1.5">
+        <!-- Day / Night Mode Toggle -->
+        <button id="theme-toggle-btn" type="button" title="Switch Day / Night Mode" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-zinc-200/80 dark:bg-zinc-900 hover:bg-zinc-300 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-800 transition flex items-center gap-1.5">
+          <i id="theme-sun-icon" data-lucide="sun" class="w-3.5 h-3.5 text-amber-500 hidden"></i>
+          <i id="theme-moon-icon" data-lucide="moon" class="w-3.5 h-3.5 text-tiktokCyan"></i>
+          <span id="theme-label" class="hidden md:inline">Night</span>
+        </button>
+
+        <button id="api-key-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/15 dark:bg-zinc-900 hover:bg-amber-500/25 dark:hover:bg-zinc-800 text-amber-700 dark:text-amber-300 border border-amber-500/40 transition flex items-center gap-1.5">
           <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
           <span id="api-key-btn-label">Set API Key</span>
         </button>
-        <button id="sample-scene-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-tiktokCyan border border-tiktokCyan/30 transition flex items-center gap-1.5">
+
+        <button id="sample-scene-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-500/15 dark:bg-zinc-900 hover:bg-teal-500/25 dark:hover:bg-zinc-800 text-teal-800 dark:text-tiktokCyan border border-teal-500/35 dark:border-tiktokCyan/30 transition flex items-center gap-1.5">
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-          <span>Load Sample Scene</span>
+          <span class="hidden sm:inline">Sample Scene</span>
         </button>
-        <button id="reset-studio-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200 border border-zinc-800 transition flex items-center gap-1.5">
+
+        <button id="reset-studio-btn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-zinc-200/80 dark:bg-zinc-900 hover:bg-zinc-300 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 border border-zinc-300 dark:border-zinc-800 transition flex items-center gap-1.5">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Reset</span>
+          <span class="hidden lg:inline">Reset</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- API Key Configuration Modal (For Live GitHub Pages / Web Hosting) -->
-  <div id="api-key-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-studioCard border border-studioBorder rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+  <!-- API Key Configuration Modal (Saved Privately in Browser localStorage) -->
+  <div id="api-key-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-studioCard border border-zinc-200 dark:border-studioBorder rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-sm font-bold text-white flex items-center gap-2">
-          <i data-lucide="key-round" class="w-4 h-4 text-tiktokCyan"></i>
-          <span>Google Gemini API Key</span>
+        <h3 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-teal-600 dark:text-tiktokCyan"></i>
+          <span>Private Gemini API Key Vault</span>
         </h3>
-        <button id="close-api-modal-btn" type="button" class="text-zinc-400 hover:text-white p-1">
+        <button id="close-api-modal-btn" type="button" class="text-zinc-500 hover:text-zinc-900 dark:hover:text-white p-1">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <p class="text-xs text-zinc-400 leading-relaxed">
-        Paste your free API key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-tiktokCyan underline font-semibold">aistudio.google.com/apikey</a>. It is saved privately in your browser (<code class="text-zinc-300">localStorage</code>) and never uploaded anywhere.
+      <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+        Paste your free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-teal-700 dark:text-tiktokCyan underline font-semibold">aistudio.google.com/apikey</a> (starts with <code class="font-mono">AIza...</code>). Storing it in your browser keeps it safe from GitHub public code scanners.
       </p>
-      <input id="api-key-input" type="password" placeholder="AIzaSy..." class="w-full bg-zinc-900 border border-zinc-700 focus:border-tiktokCyan rounded-xl px-3.5 py-2.5 text-xs text-white outline-none font-mono" />
+      <input id="api-key-input" type="password" placeholder="AIzaSy..." class="w-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-teal-600 dark:focus:border-tiktokCyan rounded-xl px-3.5 py-2.5 text-xs text-zinc-900 dark:text-white outline-none font-mono" />
       <div class="flex items-center justify-end gap-2 pt-1">
-        <button id="clear-api-key-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-zinc-400 border border-zinc-800">
+        <button id="clear-api-key-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-zinc-200 dark:bg-zinc-900 hover:bg-zinc-300 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-400">
           Clear
         </button>
         <button id="save-api-key-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold tiktok-btn text-white">
@@ -159,21 +177,21 @@
   <!-- Main 2-Column Studio Workspace -->
   <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-    <!-- LEFT COLUMN (7 cols): Media Upload, AI Controls & Viral Kit Results -->
+    <!-- LEFT COLUMN (7 cols): Media Upload, Algorithmic Controls & Viral Kit Results -->
     <section class="lg:col-span-7 flex flex-col gap-5">
 
-      <!-- 1. Media Ingestion & AI Controls Card -->
-      <div class="bg-studioCard border border-studioBorder rounded-2xl p-5 shadow-xl space-y-4">
+      <!-- 1. Media Ingestion & Algorithmic Strategy Card -->
+      <div class="bg-white dark:bg-studioCard border border-zinc-200 dark:border-studioBorder rounded-2xl p-5 shadow-lg space-y-4 transition-colors">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-lg bg-tiktokRose/15 text-tiktokRose text-xs font-bold flex items-center justify-center">1</span>
-            <h2 class="font-bold text-sm text-white">Media Input & AI Strategy</h2>
+            <h2 class="font-bold text-sm text-zinc-900 dark:text-white">Media Input & Algorithmic Strategy</h2>
           </div>
           <div class="flex items-center gap-2">
-            <span id="cache-badge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            <span id="cache-badge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
               ⚡ Instant Cache Hit
             </span>
-            <span id="media-status-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-lg bg-zinc-900 text-zinc-400 border border-zinc-800">
+            <span id="media-status-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800">
               No media loaded
             </span>
           </div>
@@ -182,24 +200,24 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
           <!-- Dropzone / Active Media Preview (6 cols) -->
           <div class="md:col-span-6 flex flex-col">
-            <div id="drop-zone" class="flex-1 min-h-[190px] border-2 border-dashed border-zinc-700 hover:border-tiktokCyan bg-zinc-900/50 hover:bg-zinc-900 rounded-2xl p-4 flex flex-col items-center justify-center text-center cursor-pointer transition group">
+            <div id="drop-zone" class="flex-1 min-h-[195px] border-2 border-dashed border-zinc-300 dark:border-zinc-700 hover:border-teal-500 dark:hover:border-tiktokCyan bg-zinc-50 dark:bg-zinc-900/50 hover:bg-zinc-100 dark:hover:bg-zinc-900 rounded-2xl p-4 flex flex-col items-center justify-center text-center cursor-pointer transition group">
               <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" class="hidden" />
-              <div class="w-11 h-11 rounded-2xl bg-zinc-800 group-hover:scale-105 transition-transform flex items-center justify-center border border-zinc-700 mb-2.5">
-                <i data-lucide="upload-cloud" class="w-5 h-5 text-tiktokCyan"></i>
+              <div class="w-11 h-11 rounded-2xl bg-white dark:bg-zinc-800 group-hover:scale-105 transition-transform flex items-center justify-center border border-zinc-200 dark:border-zinc-700 shadow-sm mb-2.5">
+                <i data-lucide="upload-cloud" class="w-5 h-5 text-teal-600 dark:text-tiktokCyan"></i>
               </div>
-              <p class="text-xs font-semibold text-zinc-200">Drop TikTok Photo or Video</p>
-              <p class="text-[11px] text-zinc-400 mt-1">MP4, WebM, MOV, JPG, PNG, WebP</p>
-              <span class="mt-3 px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-zinc-800 text-zinc-200 border border-zinc-700">
+              <p class="text-xs font-semibold text-zinc-800 dark:text-zinc-200">Drop TikTok Photo or Video</p>
+              <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">MP4, WebM, MOV, JPG, PNG, WebP</p>
+              <span class="mt-3 px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-white dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 shadow-sm">
                 Select File
               </span>
             </div>
 
             <!-- Active Media Container -->
-            <div id="media-preview-box" class="hidden relative flex-1 min-h-[190px] rounded-2xl overflow-hidden bg-black border border-zinc-800 flex items-center justify-center">
+            <div id="media-preview-box" class="hidden relative flex-1 min-h-[195px] rounded-2xl overflow-hidden bg-zinc-950 border border-zinc-300 dark:border-zinc-800 flex items-center justify-center">
               <img id="image-preview" alt="Media preview" class="hidden max-h-56 w-auto object-contain" />
               <video id="video-preview" class="hidden max-h-56 w-auto object-contain" playsinline muted preload="metadata"></video>
 
-              <button id="change-media-btn" type="button" class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-black/80 hover:bg-black text-[11px] font-semibold text-zinc-200 border border-zinc-700 backdrop-blur-md flex items-center gap-1 transition">
+              <button id="change-media-btn" type="button" class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-black/80 hover:bg-black text-[11px] font-semibold text-zinc-100 border border-zinc-700 backdrop-blur-md flex items-center gap-1 transition">
                 <i data-lucide="refresh-cw" class="w-3 h-3 text-tiktokCyan"></i>
                 <span>Replace</span>
               </button>
@@ -207,11 +225,11 @@
           </div>
 
           <!-- Strategy Controls (6 cols) -->
-          <div class="md:col-span-6 flex flex-col justify-between gap-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-2.5">
+          <div class="md:col-span-6 flex flex-col justify-between gap-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-2">
               <div>
-                <label for="lang-select" class="block text-[11px] font-medium text-zinc-400 mb-1">Language</label>
-                <select id="lang-select" class="w-full bg-zinc-900 border border-zinc-800 focus:border-tiktokCyan rounded-xl px-3 py-2 text-xs font-medium text-zinc-100 outline-none">
+                <label for="lang-select" class="block text-[11px] font-medium text-zinc-600 dark:text-zinc-400 mb-1">Output Language</label>
+                <select id="lang-select" class="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 focus:border-teal-600 dark:focus:border-tiktokCyan rounded-xl px-3 py-2 text-xs font-medium text-zinc-900 dark:text-zinc-100 outline-none">
                   <option value="English">English</option>
                   <option value="Arabic">Arabic (العربية)</option>
                   <option value="Kurdish (Sorani)">Kurdish Sorani (کوردی)</option>
@@ -221,50 +239,62 @@
                 </select>
               </div>
 
-              <div>
-                <label for="tone-select" class="block text-[11px] font-medium text-zinc-400 mb-1">Content Tone</label>
-                <select id="tone-select" class="w-full bg-zinc-900 border border-zinc-800 focus:border-tiktokCyan rounded-xl px-3 py-2 text-xs font-medium text-zinc-100 outline-none">
-                  <option value="Engaging & Viral">🔥 Engaging & Viral</option>
-                  <option value="Educational">💡 Educational & How-To</option>
-                  <option value="Storytelling">📖 Storytelling & Relatable</option>
-                  <option value="Professional">💼 Professional / Brand</option>
-                  <option value="Minimalist">✨ Minimalist & Aesthetic</option>
-                </select>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="tone-select" class="block text-[11px] font-medium text-zinc-600 dark:text-zinc-400 mb-1">Content Tone</label>
+                  <select id="tone-select" class="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 focus:border-teal-600 dark:focus:border-tiktokCyan rounded-xl px-2.5 py-2 text-xs font-medium text-zinc-900 dark:text-zinc-100 outline-none">
+                    <option value="Engaging & Viral">🔥 Viral Hook</option>
+                    <option value="Educational">💡 Educational</option>
+                    <option value="Storytelling">📖 Storytelling</option>
+                    <option value="Professional">💼 Brand / Pro</option>
+                    <option value="Minimalist">✨ Aesthetic</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="algo-goal-select" class="block text-[11px] font-medium text-zinc-600 dark:text-zinc-400 mb-1">Algorithm Goal</label>
+                  <select id="algo-goal-select" class="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 focus:border-teal-600 dark:focus:border-tiktokCyan rounded-xl px-2.5 py-2 text-xs font-medium text-zinc-900 dark:text-zinc-100 outline-none">
+                    <option value="Max Completion & Rewatch Loop">🔁 Watch-Time Loop</option>
+                    <option value="Comment Debate & Saves">💬 Comments & Saves</option>
+                    <option value="TikTok Search SEO Ranking">🔍 Search SEO Rank</option>
+                    <option value="Direct DM / Link Conversion">🎯 Leads & Sales</option>
+                  </select>
+                </div>
               </div>
             </div>
 
             <div>
-              <label for="context-input" class="block text-[11px] font-medium text-zinc-400 mb-1">Context / Goal Booster <span class="text-zinc-500">(Offer, location, CTA, product)</span></label>
-              <input id="context-input" type="text" placeholder="e.g., Specialty coffee in Basrah, 20% off weekend promo, comment 'LINK'..." class="w-full bg-zinc-900 border border-zinc-800 focus:border-tiktokCyan rounded-xl px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 outline-none" />
+              <label for="context-input" class="block text-[11px] font-medium text-zinc-600 dark:text-zinc-400 mb-1">Context / Niche Booster <span class="text-zinc-400 dark:text-zinc-500">(Offer, city, CTA, product)</span></label>
+              <input id="context-input" type="text" placeholder="e.g., Specialty cafe in Basrah, 20% off weekend promo, comment 'LINK'..." class="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 focus:border-teal-600 dark:focus:border-tiktokCyan rounded-xl px-3 py-2 text-xs text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 outline-none" />
             </div>
 
             <button id="generate-btn" type="button" disabled class="w-full py-2.5 px-4 rounded-xl tiktok-btn text-white font-bold text-xs flex items-center justify-center gap-2">
-              <i id="gen-icon" data-lucide="wand-2" class="w-4 h-4"></i>
+              <i id="gen-icon" data-lucide="cpu" class="w-4 h-4"></i>
               <svg id="gen-spinner" class="w-4 h-4 animate-spin hidden" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
               </svg>
-              <span id="gen-btn-label">Analyze Media & Generate Viral Kit</span>
+              <span id="gen-btn-label">Run TikTok Algorithm & Viral Kit</span>
             </button>
           </div>
         </div>
 
-        <!-- Video Timeline Scrubber & Keyframe Strip (Shown only for Video uploads) -->
-        <div id="video-scrubber-bar" class="hidden pt-3 border-t border-zinc-800/90 space-y-2.5">
+        <!-- Video Timeline Scrubber (Shown only for Video uploads) -->
+        <div id="video-scrubber-bar" class="hidden pt-3 border-t border-zinc-200 dark:border-zinc-800/90 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <button id="video-play-btn" type="button" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 flex items-center justify-center text-white border border-zinc-700">
+              <button id="video-play-btn" type="button" class="w-7 h-7 rounded-lg bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 flex items-center justify-center text-zinc-900 dark:text-white border border-zinc-300 dark:border-zinc-700">
                 <i id="play-icon" data-lucide="play" class="w-3.5 h-3.5"></i>
                 <i id="pause-icon" data-lucide="pause" class="w-3.5 h-3.5 hidden"></i>
               </button>
-              <span id="video-time-label" class="text-[11px] font-mono text-zinc-400">00:00 / 00:00</span>
+              <span id="video-time-label" class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">00:00 / 00:00</span>
             </div>
 
             <div class="flex items-center gap-1.5">
-              <button type="button" data-seek="0.1" class="quick-seek-btn px-2 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-[10px] font-semibold text-zinc-300 border border-zinc-800">10%</button>
-              <button type="button" data-seek="0.5" class="quick-seek-btn px-2 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-[10px] font-semibold text-zinc-300 border border-zinc-800">50%</button>
-              <button type="button" data-seek="0.9" class="quick-seek-btn px-2 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-[10px] font-semibold text-zinc-300 border border-zinc-800">90%</button>
-              <button id="capture-frame-btn" type="button" class="px-2.5 py-1 rounded-lg bg-tiktokCyan/15 hover:bg-tiktokCyan/25 text-tiktokCyan border border-tiktokCyan/40 text-[11px] font-semibold flex items-center gap-1 transition">
+              <button type="button" data-seek="0.1" class="quick-seek-btn px-2 py-1 rounded-md bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-[10px] font-semibold text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-800">10%</button>
+              <button type="button" data-seek="0.5" class="quick-seek-btn px-2 py-1 rounded-md bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-[10px] font-semibold text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-800">50%</button>
+              <button type="button" data-seek="0.9" class="quick-seek-btn px-2 py-1 rounded-md bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-[10px] font-semibold text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-800">90%</button>
+              <button id="capture-frame-btn" type="button" class="px-2.5 py-1 rounded-lg bg-teal-500/15 dark:bg-tiktokCyan/15 hover:bg-teal-500/25 dark:hover:bg-tiktokCyan/25 text-teal-800 dark:text-tiktokCyan border border-teal-500/40 dark:border-tiktokCyan/40 text-[11px] font-semibold flex items-center gap-1 transition">
                 <i data-lucide="camera" class="w-3 h-3"></i>
                 <span>Capture Frame</span>
               </button>
@@ -276,91 +306,141 @@
       </div>
 
       <!-- 2. Empty State Before Analysis -->
-      <div id="results-empty" class="bg-studioCard border border-studioBorder rounded-2xl p-8 text-center flex flex-col items-center justify-center min-h-[360px]">
-        <div class="w-14 h-14 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mb-3 relative">
+      <div id="results-empty" class="bg-white dark:bg-studioCard border border-zinc-200 dark:border-studioBorder rounded-2xl p-8 text-center flex flex-col items-center justify-center min-h-[360px] transition-colors">
+        <div class="w-14 h-14 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center mb-3 relative">
           <div class="absolute inset-0 bg-gradient-to-tr from-tiktokCyan/20 to-tiktokRose/20 rounded-2xl blur-md"></div>
-          <i data-lucide="clapperboard" class="w-7 h-7 text-zinc-300 relative z-10"></i>
+          <i data-lucide="bar-chart-3" class="w-7 h-7 text-zinc-700 dark:text-zinc-300 relative z-10"></i>
         </div>
-        <h3 class="text-sm font-bold text-white">Your AI Viral Kit Appears Here</h3>
-        <p class="text-xs text-zinc-400 max-w-md mt-1.5 leading-relaxed">
-          Upload a photo or video above, or click <span class="text-tiktokCyan font-semibold">Load Sample Scene</span> in the top bar for an instant 0ms demo with AI-crafted captions, hashtags, pinned comment, and cover hooks.
+        <h3 class="text-sm font-bold text-zinc-900 dark:text-white">TikTok For-You-Page Algorithm Matrix</h3>
+        <p class="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mt-1.5 leading-relaxed">
+          Upload a photo or video above, or click <span class="text-teal-700 dark:text-tiktokCyan font-semibold">Sample Scene</span> to compute 3-second hook velocity, completion loop algebra, peak posting windows, SEO keywords, and high-converting captions.
         </p>
       </div>
 
       <!-- 3. Skeleton Loading State -->
       <div id="results-skeleton" class="hidden space-y-4">
-        <div class="bg-studioCard border border-studioBorder rounded-2xl p-5 animate-pulse space-y-3">
+        <div class="bg-white dark:bg-studioCard border border-zinc-200 dark:border-studioBorder rounded-2xl p-5 animate-pulse space-y-3">
           <div class="flex justify-between">
-            <div class="h-4 w-40 bg-zinc-800 rounded"></div>
-            <div class="h-6 w-24 bg-zinc-800 rounded-full"></div>
+            <div class="h-4 w-48 bg-zinc-200 dark:bg-zinc-800 rounded"></div>
+            <div class="h-6 w-24 bg-zinc-200 dark:bg-zinc-800 rounded-full"></div>
           </div>
-          <div class="h-14 bg-zinc-900 rounded-xl"></div>
+          <div class="grid grid-cols-4 gap-2">
+            <div class="h-14 bg-zinc-100 dark:bg-zinc-900 rounded-xl"></div>
+            <div class="h-14 bg-zinc-100 dark:bg-zinc-900 rounded-xl"></div>
+            <div class="h-14 bg-zinc-100 dark:bg-zinc-900 rounded-xl"></div>
+            <div class="h-14 bg-zinc-100 dark:bg-zinc-900 rounded-xl"></div>
+          </div>
         </div>
-        <div class="bg-studioCard border border-studioBorder rounded-2xl p-5 animate-pulse space-y-3">
-          <div class="h-4 w-48 bg-zinc-800 rounded"></div>
-          <div class="h-20 bg-zinc-900 rounded-xl"></div>
-          <div class="h-20 bg-zinc-900 rounded-xl"></div>
+        <div class="bg-white dark:bg-studioCard border border-zinc-200 dark:border-studioBorder rounded-2xl p-5 animate-pulse space-y-3">
+          <div class="h-4 w-48 bg-zinc-200 dark:bg-zinc-800 rounded"></div>
+          <div class="h-20 bg-zinc-100 dark:bg-zinc-900 rounded-xl"></div>
+          <div class="h-20 bg-zinc-100 dark:bg-zinc-900 rounded-xl"></div>
         </div>
       </div>
 
-      <!-- 4. Populated AI Viral Kit Results -->
+      <!-- 4. Populated Algorithmic Viral Kit Results -->
       <div id="results-panel" class="hidden space-y-5">
 
-        <!-- Viral Score + Retention Tip + Pinned Comment Card -->
-        <div class="bg-studioCard border border-studioBorder rounded-2xl p-5 shadow-xl space-y-4">
+        <!-- A. TikTok Algorithm Score & 4-Factor Weight Breakdown -->
+        <div class="bg-white dark:bg-studioCard border border-zinc-200 dark:border-studioBorder rounded-2xl p-5 shadow-lg space-y-4 transition-colors">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-tiktokCyan/20 to-tiktokRose/20 border border-zinc-700 flex flex-col items-center justify-center">
-                <span id="viral-score-val" class="text-base font-black text-white leading-none">88</span>
-                <span class="text-[9px] font-bold uppercase tracking-wider text-tiktokCyan mt-0.5">Score</span>
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-tiktokCyan/25 to-tiktokRose/25 border border-zinc-300 dark:border-zinc-700 flex flex-col items-center justify-center shrink-0">
+                <span id="viral-score-val" class="text-lg font-black text-zinc-900 dark:text-white leading-none">91</span>
+                <span class="text-[9px] font-bold uppercase tracking-wider text-teal-700 dark:text-tiktokCyan mt-0.5">FYP Index</span>
               </div>
               <div>
-                <h3 class="text-sm font-bold text-white">Viral Potential & Retention Audit</h3>
-                <p id="visual-summary-text" class="text-xs text-zinc-400 mt-0.5 leading-relaxed"></p>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-sm font-bold text-zinc-900 dark:text-white">TikTok For-You-Page Algorithm Matrix</h3>
+                  <span id="best-time-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30">
+                    🕒 7:00 PM – 10:30 PM
+                  </span>
+                </div>
+                <p id="visual-summary-text" class="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5 leading-relaxed"></p>
               </div>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <!-- Retention Tip -->
-            <div class="p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 space-y-1">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1">
-                <i data-lucide="zap" class="w-3 h-3"></i> Retention Hook Tip
-              </span>
-              <p id="retention-tip-text" class="text-xs text-zinc-200 leading-relaxed" dir="auto"></p>
+          <!-- 4 Algorithmic Ranking Factor Bars -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 space-y-1.5">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="text-zinc-500 dark:text-zinc-400">3s Hook Stop</span>
+                <span id="metric-hook-val" class="text-tiktokRose font-mono">92%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+                <div id="metric-hook-bar" class="h-full bg-tiktokRose rounded-full transition-all duration-500" style="width: 92%"></div>
+              </div>
             </div>
 
-            <!-- Pinned First Comment -->
-            <div class="p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 space-y-1.5">
+            <div class="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 space-y-1.5">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="text-zinc-500 dark:text-zinc-400">Rewatch Loop</span>
+                <span id="metric-loop-val" class="text-teal-600 dark:text-tiktokCyan font-mono">88%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+                <div id="metric-loop-bar" class="h-full bg-teal-500 dark:bg-tiktokCyan rounded-full transition-all duration-500" style="width: 88%"></div>
+              </div>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 space-y-1.5">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="text-zinc-500 dark:text-zinc-400">Comment Bait</span>
+                <span id="metric-comment-val" class="text-amber-600 dark:text-amber-400 font-mono">90%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+                <div id="metric-comment-bar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 90%"></div>
+              </div>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 space-y-1.5">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="text-zinc-500 dark:text-zinc-400">Search SEO</span>
+                <span id="metric-seo-val" class="text-emerald-600 dark:text-emerald-400 font-mono">86%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+                <div id="metric-seo-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 86%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Retention & Loop Formula + Pinned Comment -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 space-y-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1">
+                <i data-lucide="repeat" class="w-3 h-3"></i> Watch-Time & Loop Architecture
+              </span>
+              <p id="retention-tip-text" class="text-xs text-zinc-700 dark:text-zinc-200 leading-relaxed" dir="auto"></p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 space-y-1.5">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-tiktokCyan flex items-center gap-1">
-                  <i data-lucide="pin" class="w-3 h-3"></i> Pinned First Comment
+                <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-tiktokCyan flex items-center gap-1">
+                  <i data-lucide="pin" class="w-3 h-3"></i> Pinned Comment Trigger
                 </span>
-                <button id="copy-pinned-btn" type="button" class="text-[11px] font-semibold text-zinc-400 hover:text-white transition">
+                <button id="copy-pinned-btn" type="button" class="text-[11px] font-semibold text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition">
                   Copy
                 </button>
               </div>
-              <p id="pinned-comment-text" class="text-xs text-zinc-200 leading-relaxed" dir="auto"></p>
+              <p id="pinned-comment-text" class="text-xs text-zinc-700 dark:text-zinc-200 leading-relaxed" dir="auto"></p>
             </div>
           </div>
 
-          <!-- Audio Vibe + TikTok Search SEO Keywords -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-            <!-- Recommended Audio & Pacing -->
-            <div class="p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 space-y-1">
+          <!-- Audio Pacing + TikTok Search SEO Keywords -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 space-y-1">
               <span class="text-[10px] font-bold uppercase tracking-wider text-tiktokRose flex items-center gap-1">
-                <i data-lucide="music" class="w-3 h-3"></i> Audio Vibe & Pacing
+                <i data-lucide="music" class="w-3 h-3"></i> Beat-Sync & Audio Direction
               </span>
-              <p id="audio-vibe-text" class="text-xs text-zinc-200 leading-relaxed" dir="auto"></p>
+              <p id="audio-vibe-text" class="text-xs text-zinc-700 dark:text-zinc-200 leading-relaxed" dir="auto"></p>
             </div>
 
-            <!-- TikTok Search SEO Keywords -->
-            <div class="p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 space-y-1.5">
+            <div class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 space-y-1.5">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1">
-                  <i data-lucide="search" class="w-3 h-3"></i> TikTok Search SEO Phrases
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
+                  <i data-lucide="search" class="w-3 h-3"></i> TikTok Search SEO Index Phrases
                 </span>
-                <button id="copy-seo-btn" type="button" class="text-[11px] font-semibold text-zinc-400 hover:text-white transition">
+                <button id="copy-seo-btn" type="button" class="text-[11px] font-semibold text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition">
                   Copy All
                 </button>
               </div>
@@ -369,48 +449,46 @@
           </div>
         </div>
 
-        <!-- 1-Click Cover Hooks (Title + Subtitle Pairs) -->
-        <div class="bg-studioCard border border-studioBorder rounded-2xl p-5 shadow-xl space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-sm font-bold text-white flex items-center gap-1.5">
-                <i data-lucide="type" class="w-4 h-4 text-tiktokRose"></i>
-                <span>AI Cover Hooks + Subtitles (1-Click Apply)</span>
-              </h3>
-              <p class="text-[11px] text-zinc-400">Populates Title & Subtitle together and clamps inside the 1080×1920 safe zone</p>
-            </div>
+        <!-- B. 1-Click Cover Hooks (Title + Badge Pairs) -->
+        <div class="bg-white dark:bg-studioCard border border-zinc-200 dark:border-studioBorder rounded-2xl p-5 shadow-lg space-y-3 transition-colors">
+          <div>
+            <h3 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
+              <i data-lucide="type" class="w-4 h-4 text-tiktokRose"></i>
+              <span>Scroll-Stopping Cover Hooks + Badges (1-Click Apply)</span>
+            </h3>
+            <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Applies Title & Badge together and locks inside the 1080×1920 safe zone</p>
           </div>
           <div id="hooks-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
 
-        <!-- 3 Tailored Captions -->
-        <div class="bg-studioCard border border-studioBorder rounded-2xl p-5 shadow-xl space-y-3">
+        <!-- C. 3 Algorithmic Captions -->
+        <div class="bg-white dark:bg-studioCard border border-zinc-200 dark:border-studioBorder rounded-2xl p-5 shadow-lg space-y-3 transition-colors">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-white flex items-center gap-1.5">
-              <i data-lucide="align-left" class="w-4 h-4 text-tiktokCyan"></i>
-              <span>Tailored TikTok Captions</span>
+            <h3 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
+              <i data-lucide="align-left" class="w-4 h-4 text-teal-600 dark:text-tiktokCyan"></i>
+              <span>Algorithm-Optimized Captions</span>
             </h3>
-            <span class="text-[11px] text-zinc-400 font-mono">UTF-16 Limit: 2,200</span>
+            <span class="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">UTF-16 Limit: 2,200</span>
           </div>
           <div id="captions-container" class="space-y-3"></div>
         </div>
 
-        <!-- Categorized Hashtags -->
-        <div class="bg-studioCard border border-studioBorder rounded-2xl p-5 shadow-xl space-y-4">
+        <!-- D. 3-Tier Hashtag Funnel -->
+        <div class="bg-white dark:bg-studioCard border border-zinc-200 dark:border-studioBorder rounded-2xl p-5 shadow-lg space-y-4 transition-colors">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-sm font-bold text-white flex items-center gap-1.5">
+              <h3 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
                 <i data-lucide="hash" class="w-4 h-4 text-tiktokRose"></i>
-                <span>Smart Hashtag Strategy</span>
+                <span>3-Tier Hashtag Funnel (Discovery + Niche + Intent)</span>
               </h3>
-              <p class="text-[11px] text-zinc-400">Toggle tags individually or select top performers</p>
+              <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Optimal TikTok 2026 formula: 3 to 5 hyper-relevant tags</p>
             </div>
             <div class="flex items-center gap-2">
-              <button id="top5-tags-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-xs font-semibold text-amber-300 border border-zinc-700 transition">
-                Top 5 Only
+              <button id="top5-tags-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 dark:bg-zinc-900 hover:bg-amber-500/25 dark:hover:bg-zinc-800 text-xs font-semibold text-amber-700 dark:text-amber-300 border border-amber-500/40 dark:border-zinc-700 transition">
+                Optimal 5 Tags
               </button>
-              <button id="copy-tags-btn" type="button" class="px-3 py-1.5 rounded-xl bg-tiktokCyan/15 hover:bg-tiktokCyan/25 text-tiktokCyan border border-tiktokCyan/40 text-xs font-semibold transition">
-                Copy Selected (<span id="selected-tags-count">0</span>)
+              <button id="copy-tags-btn" type="button" class="px-3 py-1.5 rounded-xl bg-teal-500/15 dark:bg-tiktokCyan/15 hover:bg-teal-500/25 dark:hover:bg-tiktokCyan/25 text-teal-800 dark:text-tiktokCyan border border-teal-500/40 dark:border-tiktokCyan/40 text-xs font-semibold transition">
+                Copy (<span id="selected-tags-count">0</span>)
               </button>
             </div>
           </div>
@@ -421,43 +499,43 @@
     </section>
 
     <!-- RIGHT COLUMN (5 cols): Sticky 9:16 Cover Studio (1080x1920) -->
-    <aside class="lg:col-span-5 bg-studioCard border border-studioBorder rounded-2xl p-5 shadow-2xl lg:sticky lg:top-20 space-y-4">
+    <aside class="lg:col-span-5 bg-white dark:bg-studioCard border border-zinc-200 dark:border-studioBorder rounded-2xl p-5 shadow-xl lg:sticky lg:top-20 space-y-4 transition-colors">
       <!-- Studio Header -->
       <div class="flex items-center justify-between gap-2">
         <div>
           <div class="flex items-center gap-2">
-            <h2 class="font-bold text-sm text-white">9:16 Cover Studio</h2>
-            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-zinc-800">1080×1920</span>
+            <h2 class="font-bold text-sm text-zinc-900 dark:text-white">9:16 Cover Studio</h2>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800">1080×1920</span>
           </div>
-          <p class="text-[11px] text-zinc-400">Drag text • Ctrl+Z Undo • Clamped to Safe Zone</p>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Drag text • Ctrl+Z Undo • Clamped to Safe Zone</p>
         </div>
 
         <div class="flex items-center gap-1.5">
-          <button id="undo-cover-btn" type="button" disabled title="Undo (Ctrl+Z)" class="p-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 disabled:opacity-40 text-zinc-300 border border-zinc-800 transition">
+          <button id="undo-cover-btn" type="button" disabled title="Undo (Ctrl+Z)" class="p-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 disabled:opacity-40 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 transition">
             <i data-lucide="undo-2" class="w-3.5 h-3.5"></i>
           </button>
-          <button id="redo-cover-btn" type="button" disabled title="Redo (Ctrl+Y)" class="p-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 disabled:opacity-40 text-zinc-300 border border-zinc-800 transition">
+          <button id="redo-cover-btn" type="button" disabled title="Redo (Ctrl+Y)" class="p-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 disabled:opacity-40 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 transition">
             <i data-lucide="redo-2" class="w-3.5 h-3.5"></i>
           </button>
-          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none bg-zinc-900 px-2.5 py-1.5 rounded-xl border border-zinc-800">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none bg-zinc-100 dark:bg-zinc-900 px-2.5 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800">
             <input id="safe-zone-checkbox" type="checkbox" checked class="accent-tiktokCyan w-3.5 h-3.5 rounded cursor-pointer" />
-            <span class="text-[11px] font-semibold text-zinc-200">Safe Zone</span>
+            <span class="text-[11px] font-semibold text-zinc-800 dark:text-zinc-200">Safe Zone</span>
           </label>
         </div>
       </div>
 
       <!-- 9:16 Interactive Phone Bezel Canvas -->
-      <div class="relative mx-auto w-full max-w-[265px] sm:max-w-[285px] aspect-[9/16] rounded-[26px] p-1.5 bg-zinc-900 border border-zinc-700/80 phone-bezel">
+      <div class="relative mx-auto w-full max-w-[265px] sm:max-w-[285px] aspect-[9/16] rounded-[26px] p-1.5 bg-zinc-900 border border-zinc-400/50 dark:border-zinc-700/80 phone-bezel">
         <div class="relative w-full h-full rounded-[20px] overflow-hidden bg-black">
           <canvas id="cover-canvas" width="1080" height="1920" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none"></canvas>
         </div>
       </div>
 
-      <!-- Video Keyframe Filmstrip (Shown when video frames exist) -->
+      <!-- Video Keyframe Filmstrip -->
       <div id="cover-filmstrip-wrap" class="hidden space-y-1.5">
         <div class="flex items-center justify-between text-[11px]">
-          <span class="text-zinc-400 font-medium">Extracted Keyframes</span>
-          <button id="use-ai-pick-btn" type="button" class="hidden text-[11px] font-semibold text-tiktokCyan hover:underline flex items-center gap-1">
+          <span class="text-zinc-500 dark:text-zinc-400 font-medium">Extracted Keyframes</span>
+          <button id="use-ai-pick-btn" type="button" class="hidden text-[11px] font-semibold text-teal-700 dark:text-tiktokCyan hover:underline flex items-center gap-1">
             <i data-lucide="sparkles" class="w-3 h-3"></i>
             <span>Use AI Best Frame</span>
           </button>
@@ -466,14 +544,14 @@
       </div>
 
       <!-- Segmented Inspector Tabs -->
-      <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-zinc-900 border border-zinc-800" role="tablist">
-        <button type="button" data-tab="text" class="inspector-tab active py-1.5 px-2 rounded-lg text-xs font-semibold bg-zinc-800 text-white shadow transition">
+      <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800" role="tablist">
+        <button type="button" data-tab="text" class="inspector-tab active py-1.5 px-2 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition">
           Text & Style
         </button>
-        <button type="button" data-tab="look" class="inspector-tab py-1.5 px-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition">
+        <button type="button" data-tab="look" class="inspector-tab py-1.5 px-2 rounded-lg text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 transition">
           Frame & Look
         </button>
-        <button type="button" data-tab="layout" class="inspector-tab py-1.5 px-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition">
+        <button type="button" data-tab="layout" class="inspector-tab py-1.5 px-2 rounded-lg text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 transition">
           Layout & Zone
         </button>
       </div>
@@ -483,25 +561,25 @@
         <div class="grid grid-cols-1 gap-2">
           <div>
             <div class="flex items-center justify-between mb-1">
-              <label for="cover-title-input" class="text-[11px] font-medium text-zinc-300">Main Cover Title</label>
-              <button id="fit-safe-btn" type="button" class="text-[11px] font-semibold text-tiktokCyan hover:underline">
+              <label for="cover-title-input" class="text-[11px] font-medium text-zinc-700 dark:text-zinc-300">Main Cover Title</label>
+              <button id="fit-safe-btn" type="button" class="text-[11px] font-semibold text-teal-700 dark:text-tiktokCyan hover:underline">
                 Fit Inside Safe Zone
               </button>
             </div>
-            <input id="cover-title-input" type="text" value="STOP SCROLLING NOW 😱" dir="auto" placeholder="Enter punchy hook..." class="w-full bg-zinc-900 border border-zinc-800 focus:border-tiktokCyan rounded-xl px-3 py-2 text-xs font-bold text-white outline-none" />
+            <input id="cover-title-input" type="text" value="STOP SCROLLING NOW 😱" dir="auto" placeholder="Enter punchy hook..." class="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 focus:border-teal-600 dark:focus:border-tiktokCyan rounded-xl px-3 py-2 text-xs font-bold text-zinc-900 dark:text-white outline-none" />
           </div>
 
           <div class="grid grid-cols-12 gap-2">
             <div class="col-span-7">
-              <label for="cover-sub-input" class="block text-[11px] font-medium text-zinc-400 mb-1">Top Pill Badge</label>
-              <input id="cover-sub-input" type="text" value="PRO TIP" dir="auto" placeholder="e.g., PART 1, MUST WATCH" class="w-full bg-zinc-900 border border-zinc-800 focus:border-tiktokCyan rounded-xl px-2.5 py-1.5 text-xs text-zinc-200 outline-none" />
+              <label for="cover-sub-input" class="block text-[11px] font-medium text-zinc-500 dark:text-zinc-400 mb-1">Top Pill Badge</label>
+              <input id="cover-sub-input" type="text" value="PRO TIP" dir="auto" placeholder="e.g., PART 1, MUST WATCH" class="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 focus:border-teal-600 dark:focus:border-tiktokCyan rounded-xl px-2.5 py-1.5 text-xs text-zinc-900 dark:text-zinc-200 outline-none" />
             </div>
             <div class="col-span-5">
-              <span class="block text-[11px] font-medium text-zinc-400 mb-1">Quick Badges</span>
+              <span class="block text-[11px] font-medium text-zinc-500 dark:text-zinc-400 mb-1">Quick Badges</span>
               <div class="flex gap-1">
-                <button type="button" data-badge="PRO TIP" class="quick-badge-btn flex-1 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-[10px] font-bold text-zinc-300 border border-zinc-800">PRO</button>
-                <button type="button" data-badge="PART 1" class="quick-badge-btn flex-1 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-[10px] font-bold text-zinc-300 border border-zinc-800">PT 1</button>
-                <button type="button" data-badge="" class="quick-badge-btn px-2 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-[10px] font-bold text-zinc-500 border border-zinc-800" title="Clear Badge">✕</button>
+                <button type="button" data-badge="PRO TIP" class="quick-badge-btn flex-1 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-800">PRO</button>
+                <button type="button" data-badge="PART 1" class="quick-badge-btn flex-1 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-800">PT 1</button>
+                <button type="button" data-badge="" class="quick-badge-btn px-2 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-[10px] font-bold text-zinc-500 border border-zinc-300 dark:border-zinc-800" title="Clear Badge">✕</button>
               </div>
             </div>
           </div>
@@ -509,29 +587,29 @@
 
         <!-- 6 Typography Presets -->
         <div>
-          <span class="block text-[11px] font-medium text-zinc-400 mb-1.5">Typography Preset</span>
+          <span class="block text-[11px] font-medium text-zinc-500 dark:text-zinc-400 mb-1.5">Typography Preset</span>
           <div class="grid grid-cols-3 gap-1.5" id="preset-buttons">
-            <button type="button" data-preset="viral-pop" class="preset-btn active py-1.5 px-2 rounded-lg text-[11px] font-bold border border-tiktokCyan bg-tiktokCyan/15 text-white">Viral Pop</button>
-            <button type="button" data-preset="glass-pill" class="preset-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border border-zinc-800 bg-zinc-900 text-zinc-300">Glass Pill</button>
-            <button type="button" data-preset="creator-tag" class="preset-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border border-zinc-800 bg-zinc-900 text-zinc-300">Creator Box</button>
-            <button type="button" data-preset="tiktok-cyber" class="preset-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border border-zinc-800 bg-zinc-900 text-zinc-300">TikTok Cyber</button>
-            <button type="button" data-preset="editorial" class="preset-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border border-zinc-800 bg-zinc-900 text-zinc-300">Editorial</button>
-            <button type="button" data-preset="neon-glow" class="preset-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border border-zinc-800 bg-zinc-900 text-zinc-300">Neon Glow</button>
+            <button type="button" data-preset="viral-pop" class="preset-btn active py-1.5 px-2 rounded-lg text-[11px] font-bold border border-teal-500 dark:border-tiktokCyan bg-teal-500/15 dark:bg-tiktokCyan/15 text-zinc-900 dark:text-white">Viral Pop</button>
+            <button type="button" data-preset="glass-pill" class="preset-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300">Glass Pill</button>
+            <button type="button" data-preset="creator-tag" class="preset-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300">Creator Box</button>
+            <button type="button" data-preset="tiktok-cyber" class="preset-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300">TikTok Cyber</button>
+            <button type="button" data-preset="editorial" class="preset-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300">Editorial</button>
+            <button type="button" data-preset="neon-glow" class="preset-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300">Neon Glow</button>
           </div>
         </div>
 
         <!-- Font Size & Accent Color -->
         <div class="grid grid-cols-12 gap-3 items-center pt-1">
           <div class="col-span-6">
-            <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
+            <div class="flex justify-between text-[11px] text-zinc-500 dark:text-zinc-400 mb-1">
               <span>Size</span>
-              <span id="font-size-label" class="font-mono text-zinc-200">88px</span>
+              <span id="font-size-label" class="font-mono text-zinc-800 dark:text-zinc-200">88px</span>
             </div>
             <input id="font-size-range" type="range" min="44" max="136" value="88" class="w-full" />
           </div>
           <div class="col-span-6 flex items-center justify-end gap-1.5 pt-3">
-            <button type="button" data-color="#FFE600" class="swatch-btn w-5 h-5 rounded-full bg-[#FFE600] ring-2 ring-white cursor-pointer" title="Yellow"></button>
-            <button type="button" data-color="#FFFFFF" class="swatch-btn w-5 h-5 rounded-full bg-white border border-zinc-600 cursor-pointer" title="White"></button>
+            <button type="button" data-color="#FFE600" class="swatch-btn w-5 h-5 rounded-full bg-[#FFE600] ring-2 ring-zinc-900 dark:ring-white cursor-pointer" title="Yellow"></button>
+            <button type="button" data-color="#FFFFFF" class="swatch-btn w-5 h-5 rounded-full bg-white border border-zinc-400 cursor-pointer" title="White"></button>
             <button type="button" data-color="#25F4EE" class="swatch-btn w-5 h-5 rounded-full bg-[#25F4EE] cursor-pointer" title="Cyan"></button>
             <button type="button" data-color="#FE2C55" class="swatch-btn w-5 h-5 rounded-full bg-[#FE2C55] cursor-pointer" title="Rose"></button>
             <input id="accent-color-input" type="color" value="#FFE600" class="w-5 h-5 rounded-full bg-transparent border-0 cursor-pointer" title="Custom Accent" />
@@ -539,34 +617,34 @@
         </div>
 
         <!-- Text Alignment, Letter Spacing & Line Height Precision -->
-        <div class="grid grid-cols-12 gap-2.5 items-center pt-1 border-t border-zinc-800/80">
+        <div class="grid grid-cols-12 gap-2.5 items-center pt-2 border-t border-zinc-200 dark:border-zinc-800/80">
           <div class="col-span-4">
-            <span class="block text-[10px] text-zinc-400 mb-1">Alignment</span>
-            <div class="grid grid-cols-3 gap-1 bg-zinc-900 p-0.5 rounded-lg border border-zinc-800">
-              <button type="button" data-align="left" class="align-btn py-1 rounded text-zinc-400 hover:text-white flex items-center justify-center" title="Align Left">
+            <span class="block text-[10px] text-zinc-500 dark:text-zinc-400 mb-1">Alignment</span>
+            <div class="grid grid-cols-3 gap-1 bg-zinc-100 dark:bg-zinc-900 p-0.5 rounded-lg border border-zinc-200 dark:border-zinc-800">
+              <button type="button" data-align="left" class="align-btn py-1 rounded text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white flex items-center justify-center" title="Align Left">
                 <i data-lucide="align-left" class="w-3.5 h-3.5"></i>
               </button>
-              <button type="button" data-align="center" class="align-btn active py-1 rounded bg-zinc-800 text-tiktokCyan flex items-center justify-center" title="Align Center">
+              <button type="button" data-align="center" class="align-btn active py-1 rounded bg-white dark:bg-zinc-800 text-teal-700 dark:text-tiktokCyan shadow-sm flex items-center justify-center" title="Align Center">
                 <i data-lucide="align-center" class="w-3.5 h-3.5"></i>
               </button>
-              <button type="button" data-align="right" class="align-btn py-1 rounded text-zinc-400 hover:text-white flex items-center justify-center" title="Align Right">
+              <button type="button" data-align="right" class="align-btn py-1 rounded text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white flex items-center justify-center" title="Align Right">
                 <i data-lucide="align-right" class="w-3.5 h-3.5"></i>
               </button>
             </div>
           </div>
 
           <div class="col-span-4">
-            <div class="flex justify-between text-[10px] text-zinc-400 mb-1">
+            <div class="flex justify-between text-[10px] text-zinc-500 dark:text-zinc-400 mb-1">
               <span>Tracking</span>
-              <span id="letter-spacing-label" class="font-mono text-zinc-300">0px</span>
+              <span id="letter-spacing-label" class="font-mono text-zinc-700 dark:text-zinc-300">0px</span>
             </div>
             <input id="letter-spacing-range" type="range" min="-2" max="14" step="1" value="0" class="w-full" />
           </div>
 
           <div class="col-span-4">
-            <div class="flex justify-between text-[10px] text-zinc-400 mb-1">
+            <div class="flex justify-between text-[10px] text-zinc-500 dark:text-zinc-400 mb-1">
               <span>Line H.</span>
-              <span id="line-height-label" class="font-mono text-zinc-300">1.18×</span>
+              <span id="line-height-label" class="font-mono text-zinc-700 dark:text-zinc-300">1.18×</span>
             </div>
             <input id="line-height-range" type="range" min="0.95" max="1.55" step="0.05" value="1.18" class="w-full" />
           </div>
@@ -575,56 +653,54 @@
 
       <!-- TAB 2: FRAME & LOOK -->
       <div id="tab-look" class="inspector-panel hidden space-y-3">
-        <!-- Smart 16:9 / Square Fit Mode -->
         <div>
-          <span class="block text-[11px] font-medium text-zinc-400 mb-1.5">Media Fit Mode (Landscape / Square Support)</span>
+          <span class="block text-[11px] font-medium text-zinc-500 dark:text-zinc-400 mb-1.5">Media Fit Mode (Landscape / Square Support)</span>
           <div class="grid grid-cols-2 gap-1.5">
-            <button type="button" data-fit="fill" class="fit-mode-btn active py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-tiktokCyan bg-tiktokCyan/15 text-white">
+            <button type="button" data-fit="fill" class="fit-mode-btn active py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-teal-500 dark:border-tiktokCyan bg-teal-500/15 dark:bg-tiktokCyan/15 text-zinc-900 dark:text-white">
               Fill 9:16 Crop
             </button>
-            <button type="button" data-fit="blur-backdrop" class="fit-mode-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-zinc-800 bg-zinc-900 text-zinc-300">
+            <button type="button" data-fit="blur-backdrop" class="fit-mode-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300">
               Blurred 9:16 Backdrop
             </button>
           </div>
         </div>
 
-        <!-- Color Grading Presets -->
         <div>
-          <span class="block text-[11px] font-medium text-zinc-400 mb-1.5">Color Grade Preset</span>
+          <span class="block text-[11px] font-medium text-zinc-500 dark:text-zinc-400 mb-1.5">Color Grade Preset</span>
           <div class="grid grid-cols-4 gap-1.5">
-            <button type="button" data-grade="natural" class="grade-btn active py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-tiktokCyan bg-tiktokCyan/15 text-white">Natural</button>
-            <button type="button" data-grade="vivid" class="grade-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-zinc-800 bg-zinc-900 text-zinc-300">Vivid Pop</button>
-            <button type="button" data-grade="moody" class="grade-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-zinc-800 bg-zinc-900 text-zinc-300">Moody</button>
-            <button type="button" data-grade="warm" class="grade-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-zinc-800 bg-zinc-900 text-zinc-300">Warm Film</button>
+            <button type="button" data-grade="natural" class="grade-btn active py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-teal-500 dark:border-tiktokCyan bg-teal-500/15 dark:bg-tiktokCyan/15 text-zinc-900 dark:text-white">Natural</button>
+            <button type="button" data-grade="vivid" class="grade-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300">Vivid Pop</button>
+            <button type="button" data-grade="moody" class="grade-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300">Moody</button>
+            <button type="button" data-grade="warm" class="grade-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300">Warm Film</button>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
+            <div class="flex justify-between text-[11px] text-zinc-500 dark:text-zinc-400 mb-1">
               <span>Brightness</span>
-              <span id="brightness-label" class="font-mono text-zinc-300">100%</span>
+              <span id="brightness-label" class="font-mono text-zinc-700 dark:text-zinc-300">100%</span>
             </div>
             <input id="brightness-range" type="range" min="60" max="140" value="100" class="w-full" />
           </div>
           <div>
-            <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
+            <div class="flex justify-between text-[11px] text-zinc-500 dark:text-zinc-400 mb-1">
               <span>Contrast</span>
-              <span id="contrast-label" class="font-mono text-zinc-300">105%</span>
+              <span id="contrast-label" class="font-mono text-zinc-700 dark:text-zinc-300">105%</span>
             </div>
             <input id="contrast-range" type="range" min="70" max="150" value="105" class="w-full" />
           </div>
           <div>
-            <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
+            <div class="flex justify-between text-[11px] text-zinc-500 dark:text-zinc-400 mb-1">
               <span>Saturation</span>
-              <span id="saturation-label" class="font-mono text-zinc-300">105%</span>
+              <span id="saturation-label" class="font-mono text-zinc-700 dark:text-zinc-300">105%</span>
             </div>
             <input id="saturation-range" type="range" min="0" max="160" value="105" class="w-full" />
           </div>
           <div>
-            <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
+            <div class="flex justify-between text-[11px] text-zinc-500 dark:text-zinc-400 mb-1">
               <span>Readability Shade</span>
-              <span id="vignette-label" class="font-mono text-zinc-300">45%</span>
+              <span id="vignette-label" class="font-mono text-zinc-700 dark:text-zinc-300">45%</span>
             </div>
             <input id="vignette-range" type="range" min="0" max="85" value="45" class="w-full" />
           </div>
@@ -634,47 +710,46 @@
       <!-- TAB 3: LAYOUT & SAFE ZONE -->
       <div id="tab-layout" class="inspector-panel hidden space-y-3">
         <div>
-          <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
+          <div class="flex justify-between text-[11px] text-zinc-500 dark:text-zinc-400 mb-1">
             <span>Background Zoom</span>
-            <span id="zoom-label" class="font-mono text-zinc-300">1.00×</span>
+            <span id="zoom-label" class="font-mono text-zinc-700 dark:text-zinc-300">1.00×</span>
           </div>
           <input id="zoom-range" type="range" min="1" max="1.6" step="0.02" value="1" class="w-full" />
         </div>
 
         <div>
-          <span class="block text-[11px] font-medium text-zinc-400 mb-1.5">Safe-Zone Quick Snap Positions</span>
+          <span class="block text-[11px] font-medium text-zinc-500 dark:text-zinc-400 mb-1.5">Safe-Zone Quick Snap Positions</span>
           <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-pos="top" class="pos-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800">
+            <button type="button" data-pos="top" class="pos-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800">
               Upper Safe
             </button>
-            <button type="button" data-pos="center" class="pos-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-zinc-900 hover:bg-zinc-800 text-tiktokCyan border border-tiktokCyan/40">
+            <button type="button" data-pos="center" class="pos-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-teal-500/15 dark:bg-zinc-900 hover:bg-teal-500/25 dark:hover:bg-zinc-800 text-teal-800 dark:text-tiktokCyan border border-teal-500/40 dark:border-tiktokCyan/40">
               Dead Center
             </button>
-            <button type="button" data-pos="bottom" class="pos-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800">
+            <button type="button" data-pos="bottom" class="pos-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800">
               Lower Safe
             </button>
           </div>
         </div>
 
-        <!-- Exact TikTok 1080x1920 Safe Zone Spec Readout -->
-        <div class="p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 text-[11px] text-zinc-400 space-y-1">
-          <div class="font-semibold text-zinc-200 flex items-center justify-between">
+        <div class="p-3 rounded-xl bg-zinc-100 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 text-[11px] text-zinc-600 dark:text-zinc-400 space-y-1">
+          <div class="font-semibold text-zinc-900 dark:text-zinc-200 flex items-center justify-between">
             <span>TikTok 1080×1920 Safe-Zone Specs</span>
-            <span class="text-tiktokCyan font-mono">X:120..900 | Y:240..1260</span>
+            <span class="text-teal-700 dark:text-tiktokCyan font-mono">X:120..900 | Y:240..1260</span>
           </div>
           <p class="text-[10px] text-zinc-500 leading-relaxed">
-            Top UI: <span class="text-zinc-300">240px</span> • Bottom Captions/CTA: <span class="text-zinc-300">660px</span> • Right Action Rail: <span class="text-zinc-300">180px</span> • 3:4 Grid Crop: <span class="text-amber-300">Y 240–1680</span>.
+            Top UI: <span class="text-zinc-800 dark:text-zinc-300 font-semibold">240px</span> • Bottom Captions/CTA: <span class="text-zinc-800 dark:text-zinc-300 font-semibold">660px</span> • Right Action Rail: <span class="text-zinc-800 dark:text-zinc-300 font-semibold">180px</span> • 3:4 Grid Crop: <span class="text-amber-600 dark:text-amber-300 font-semibold">Y 240–1680</span>.
           </p>
         </div>
       </div>
 
       <!-- High-Resolution PNG & Full Kit Export Buttons -->
       <div class="grid grid-cols-12 gap-2">
-        <button id="export-png-btn" type="button" class="col-span-7 py-3 px-3 rounded-xl bg-white hover:bg-zinc-100 text-zinc-950 font-extrabold text-xs transition flex items-center justify-center gap-1.5 shadow-lg">
+        <button id="export-png-btn" type="button" class="col-span-7 py-3 px-3 rounded-xl bg-zinc-900 dark:bg-white hover:bg-zinc-800 dark:hover:bg-zinc-100 text-white dark:text-zinc-950 font-extrabold text-xs transition flex items-center justify-center gap-1.5 shadow-lg">
           <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
           <span>Export Cover PNG</span>
         </button>
-        <button id="export-full-kit-btn" type="button" class="col-span-5 py-3 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-tiktokCyan border border-tiktokCyan/40 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-lg" title="Downloads 1080×1920 PNG Cover + Formatted Strategy TXT">
+        <button id="export-full-kit-btn" type="button" class="col-span-5 py-3 px-3 rounded-xl bg-teal-500/15 dark:bg-zinc-900 hover:bg-teal-500/25 dark:hover:bg-zinc-800 text-teal-800 dark:text-tiktokCyan border border-teal-500/40 dark:border-tiktokCyan/40 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-lg" title="Downloads 1080×1920 PNG Cover + Formatted Algorithm Strategy TXT">
           <i data-lucide="package-check" class="w-4 h-4 shrink-0"></i>
           <span>Full Post Kit</span>
         </button>
@@ -704,17 +779,19 @@
         GRID_BOTTOM: 1680   // 3:4 Profile grid crop bottom edge
       };
 
-      const DEFAULT_GEMINI_KEY = "";
-      function getGeminiApiKey() {
+      const STORAGE_KEY_NAME = 'tiktok_studio_gemini_key';
+      const THEME_STORAGE_KEY = 'tiktok_studio_theme';
+
+      function getActiveGeminiKey() {
         try {
-          return (localStorage.getItem('tiktok_studio_gemini_key') || DEFAULT_GEMINI_KEY || '').trim();
+          return (localStorage.getItem(STORAGE_KEY_NAME) || '').trim();
         } catch (_) {
-          return DEFAULT_GEMINI_KEY;
+          return '';
         }
       }
-      function getGeminiEndpoint() {
-        const key = getGeminiApiKey();
-        return `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+
+      function getGeminiUrl() {
+        return `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(getActiveGeminiKey())}`;
       }
 
       // =========================================================================
@@ -737,7 +814,6 @@
         selectedCaptionIndex: 0,
         lastResult: null,
 
-        // Cover Studio State
         cover: {
           bgImage: null,
           fitMode: 'fill',      // 'fill' | 'blur-backdrop'
@@ -745,12 +821,12 @@
           subtitle: "PRO TIP",
           preset: "viral-pop",
           fontSize: 88,
-          textAlign: "center",  // 'left' | 'center' | 'right'
+          textAlign: "center",
           letterSpacing: 0,
           lineHeightMult: 1.18,
           accentColor: "#FFE600",
-          textX: 510,           // Centered inside safe zone (120..900 -> midpoint 510)
-          textY: 750,           // Centered inside safe zone (240..1260 -> midpoint 750)
+          textX: 510,
+          textY: 750,
           zoom: 1.0,
           brightness: 100,
           contrast: 105,
@@ -850,33 +926,48 @@
         document.querySelectorAll('.preset-btn').forEach((b) => {
           const active = b.dataset.preset === state.cover.preset;
           b.classList.toggle('active', active);
-          b.classList.toggle('border-tiktokCyan', active);
-          b.classList.toggle('bg-tiktokCyan/15', active);
-          b.classList.toggle('text-white', active);
-          b.classList.toggle('border-zinc-800', !active);
-          b.classList.toggle('bg-zinc-900', !active);
-          b.classList.toggle('text-zinc-300', !active);
+          b.classList.toggle('border-teal-500', active);
+          b.classList.toggle('dark:border-tiktokCyan', active);
+          b.classList.toggle('bg-teal-500/15', active);
+          b.classList.toggle('dark:bg-tiktokCyan/15', active);
+          b.classList.toggle('text-zinc-900', active);
+          b.classList.toggle('dark:text-white', active);
+          b.classList.toggle('border-zinc-200', !active);
+          b.classList.toggle('dark:border-zinc-800', !active);
+          b.classList.toggle('bg-zinc-100', !active);
+          b.classList.toggle('dark:bg-zinc-900', !active);
+          b.classList.toggle('text-zinc-700', !active);
+          b.classList.toggle('dark:text-zinc-300', !active);
         });
         document.querySelectorAll('.align-btn').forEach((b) => {
           const active = b.dataset.align === state.cover.textAlign;
           b.classList.toggle('active', active);
-          b.classList.toggle('bg-zinc-800', active);
-          b.classList.toggle('text-tiktokCyan', active);
-          b.classList.toggle('text-zinc-400', !active);
+          b.classList.toggle('bg-white', active);
+          b.classList.toggle('dark:bg-zinc-800', active);
+          b.classList.toggle('text-teal-700', active);
+          b.classList.toggle('dark:text-tiktokCyan', active);
+          b.classList.toggle('shadow-sm', active);
+          b.classList.toggle('text-zinc-500', !active);
+          b.classList.toggle('dark:text-zinc-400', !active);
         });
         document.querySelectorAll('.fit-mode-btn').forEach((b) => {
           const active = b.dataset.fit === state.cover.fitMode;
           b.classList.toggle('active', active);
-          b.classList.toggle('border-tiktokCyan', active);
-          b.classList.toggle('bg-tiktokCyan/15', active);
-          b.classList.toggle('text-white', active);
-          b.classList.toggle('border-zinc-800', !active);
-          b.classList.toggle('bg-zinc-900', !active);
-          b.classList.toggle('text-zinc-300', !active);
+          b.classList.toggle('border-teal-500', active);
+          b.classList.toggle('dark:border-tiktokCyan', active);
+          b.classList.toggle('bg-teal-500/15', active);
+          b.classList.toggle('dark:bg-tiktokCyan/15', active);
+          b.classList.toggle('text-zinc-900', active);
+          b.classList.toggle('dark:text-white', active);
+          b.classList.toggle('border-zinc-200', !active);
+          b.classList.toggle('dark:border-zinc-800', !active);
+          b.classList.toggle('bg-zinc-100', !active);
+          b.classList.toggle('dark:bg-zinc-900', !active);
+          b.classList.toggle('text-zinc-700', !active);
+          b.classList.toggle('dark:text-zinc-300', !active);
         });
       }
 
-      // Offscreen 1080x1920 Background Cache Canvas (avoids re-applying CSS filters every frame)
       const bgCacheCanvas = document.createElement('canvas');
       bgCacheCanvas.width = CANVAS_W;
       bgCacheCanvas.height = CANVAS_H;
@@ -891,6 +982,11 @@
 
       const els = {
         toastContainer: $('toast-container'),
+        themeToggleBtn: $('theme-toggle-btn'),
+        themeSunIcon: $('theme-sun-icon'),
+        themeMoonIcon: $('theme-moon-icon'),
+        themeLabel: $('theme-label'),
+
         apiKeyBtn: $('api-key-btn'),
         apiKeyBtnLabel: $('api-key-btn-label'),
         apiKeyModal: $('api-key-modal'),
@@ -898,6 +994,7 @@
         apiKeyInput: $('api-key-input'),
         saveApiKeyBtn: $('save-api-key-btn'),
         clearApiKeyBtn: $('clear-api-key-btn'),
+
         sampleSceneBtn: $('sample-scene-btn'),
         resetStudioBtn: $('reset-studio-btn'),
 
@@ -912,6 +1009,7 @@
 
         langSelect: $('lang-select'),
         toneSelect: $('tone-select'),
+        algoGoalSelect: $('algo-goal-select'),
         contextInput: $('context-input'),
         generateBtn: $('generate-btn'),
         genIcon: $('gen-icon'),
@@ -930,7 +1028,18 @@
         resultsSkeleton: $('results-skeleton'),
         resultsPanel: $('results-panel'),
         viralScoreVal: $('viral-score-val'),
+        bestTimeBadge: $('best-time-badge'),
         visualSummaryText: $('visual-summary-text'),
+
+        metricHookVal: $('metric-hook-val'),
+        metricHookBar: $('metric-hook-bar'),
+        metricLoopVal: $('metric-loop-val'),
+        metricLoopBar: $('metric-loop-bar'),
+        metricCommentVal: $('metric-comment-val'),
+        metricCommentBar: $('metric-comment-bar'),
+        metricSeoVal: $('metric-seo-val'),
+        metricSeoBar: $('metric-seo-bar'),
+
         retentionTipText: $('retention-tip-text'),
         pinnedCommentText: $('pinned-comment-text'),
         copyPinnedBtn: $('copy-pinned-btn'),
@@ -981,18 +1090,37 @@
       const coverCtx = els.coverCanvas.getContext('2d');
 
       // =========================================================================
-      // 4. UTILITY HELPERS
+      // 4. DAY / NIGHT THEME ENGINE & UTILITY HELPERS
       // =========================================================================
+      function applyTheme(mode) {
+        const isDark = mode === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        if (els.themeSunIcon) els.themeSunIcon.classList.toggle('hidden', isDark);
+        if (els.themeMoonIcon) els.themeMoonIcon.classList.toggle('hidden', !isDark);
+        if (els.themeLabel) els.themeLabel.textContent = isDark ? 'Night' : 'Day';
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, mode);
+        } catch (_) {}
+      }
+
+      function initTheme() {
+        let saved = 'dark';
+        try {
+          saved = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
+        } catch (_) {}
+        applyTheme(saved);
+      }
+
       function showToast(msg, type = 'info') {
         const toast = document.createElement('div');
         const accent = type === 'error'
-          ? 'border-tiktokRose/70 text-rose-200'
+          ? 'border-tiktokRose/70 text-rose-700 dark:text-rose-200'
           : type === 'success'
-            ? 'border-tiktokCyan/70 text-cyan-100'
-            : 'border-zinc-700 text-zinc-200';
-        const dot = type === 'error' ? 'bg-tiktokRose' : 'bg-tiktokCyan';
+            ? 'border-teal-500/70 dark:border-tiktokCyan/70 text-teal-900 dark:text-cyan-100'
+            : 'border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200';
+        const dot = type === 'error' ? 'bg-tiktokRose' : 'bg-teal-500 dark:bg-tiktokCyan';
 
-        toast.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl bg-zinc-900/95 border ${accent} shadow-2xl text-xs font-medium flex items-center gap-2 transition-all duration-200 translate-y-2 opacity-0`;
+        toast.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl bg-white/95 dark:bg-zinc-900/95 border ${accent} shadow-2xl text-xs font-medium flex items-center gap-2 transition-all duration-200 translate-y-2 opacity-0`;
         toast.innerHTML = `<span class="w-2 h-2 rounded-full ${dot} shrink-0"></span><span>${escapeHtml(msg)}</span>`;
         els.toastContainer.appendChild(toast);
 
@@ -1059,7 +1187,7 @@
       }
 
       // =========================================================================
-      // 5. TEXT WRAPPING, EXACT BOUNDING BOX MEASUREMENT & SAFE-ZONE CLAMPING
+      // 5. TEXT WRAPPING, BOUNDING BOX MEASUREMENT & SAFE-ZONE CLAMPING
       // =========================================================================
       function wrapTextLines(ctx, text, maxWidth) {
         const rawWords = text.trim().split(/\s+/).filter(Boolean);
@@ -1553,11 +1681,14 @@
         const pinnedText = kit?.pinnedComment || '';
         const seoText = Array.isArray(kit?.seoKeywords) ? kit.seoKeywords.join(', ') : '';
         const audioText = kit?.audioVibe || '';
+        const bestTime = kit?.bestPostingWindow || '';
 
         const txtContent = [
-          '====================================================',
-          'TIKTOK AI CONTENT STUDIO v3.0 — READY-TO-POST KIT',
-          '====================================================',
+          '==========================================================',
+          'TIKTOK AI CONTENT STUDIO v4.0 — ALGORITHMIC POSTING KIT',
+          '==========================================================',
+          '',
+          `FYP Algorithm Score: ${kit?.viralScore || 'N/A'}/100 | Peak Window: ${bestTime}`,
           '',
           '1. COVER HEADLINE & BADGE:',
           `Title: ${state.cover.title}`,
@@ -1575,7 +1706,10 @@
           '5. TIKTOK SEARCH SEO PHRASES (On-Screen / Voiceover):',
           seoText,
           '',
-          '6. AUDIO VIBE & PACING:',
+          '6. WATCH-TIME & REWATCH LOOP ARCHITECTURE:',
+          kit?.retentionTip || '',
+          '',
+          '7. BEAT-SYNC & AUDIO DIRECTION:',
           audioText,
           ''
         ].join('\n');
@@ -1584,13 +1718,13 @@
         const txtUrl = URL.createObjectURL(txtBlob);
         const a = document.createElement('a');
         a.href = txtUrl;
-        a.download = 'tiktok-post-strategy-kit.txt';
+        a.download = 'tiktok-algorithmic-post-kit.txt';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(txtUrl), 1000);
 
-        showToast('Downloaded PNG Cover + Strategy TXT Kit!', 'success');
+        showToast('Downloaded PNG Cover + Algorithmic Strategy TXT!', 'success');
       }
 
       // =========================================================================
@@ -1840,7 +1974,7 @@
           const isAiPick = frame.idx === state.aiBestFrameIndex;
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = `relative aspect-video rounded-lg overflow-hidden border ${isAiPick ? 'border-tiktokCyan ring-1 ring-tiktokCyan/50' : 'border-zinc-700 hover:border-tiktokCyan'} transition focus:outline-none`;
+          btn.className = `relative aspect-video rounded-lg overflow-hidden border ${isAiPick ? 'border-teal-500 dark:border-tiktokCyan ring-1 ring-teal-500/50 dark:ring-tiktokCyan/50' : 'border-zinc-300 dark:border-zinc-700 hover:border-teal-500 dark:hover:border-tiktokCyan'} transition focus:outline-none`;
           btn.innerHTML = `
             <img src="${frame.dataUrl}" alt="${frame.label}" class="w-full h-full object-cover" />
             <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/80 text-[9px] font-semibold text-zinc-200">${frame.label.split(' ')[0]}</span>
@@ -1923,7 +2057,7 @@
         img.onload = () => {
           state.mediaType = 'image';
           state.fileName = 'sample_iced_latte_studio.jpg';
-          state.mediaHash = 'builtin_sample_scene_v3';
+          state.mediaHash = 'builtin_sample_scene_v4';
           state.keyframes = [];
 
           els.mediaStatusBadge.textContent = state.fileName;
@@ -1949,19 +2083,26 @@
       }
 
       // =========================================================================
-      // 9. RESILIENT GEMINI API (gemini-2.5-flash) VIRAL KIT & CLIENT CACHE
+      // 9. TIKTOK ALGORITHMIC GEMINI API ENGINE (gemini-2.5-flash)
       // =========================================================================
       async function fetchGeminiWithBackoff(payload, retries = 3) {
+        const apiKey = getActiveGeminiKey();
+        if (!apiKey) {
+          els.apiKeyModal.classList.remove('hidden');
+          throw new Error('NO_API_KEY');
+        }
         let waitMs = 1000;
-        const endpoint = getGeminiEndpoint();
         for (let attempt = 0; attempt <= retries; attempt++) {
           try {
-            const res = await fetch(endpoint, {
+            const res = await fetch(getGeminiUrl(), {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(payload)
             });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            if (!res.ok) {
+              const errBody = await res.text().catch(() => '');
+              throw new Error(`HTTP_${res.status}:${errBody}`);
+            }
             return await res.json();
           } catch (err) {
             if (attempt === retries) throw err;
@@ -1984,6 +2125,8 @@
         const rawBestIdx = Number(parsed.bestFrameIndex);
         const bestFrameIndex = Number.isInteger(rawBestIdx) && rawBestIdx >= 0 && rawBestIdx <= 2 ? rawBestIdx : 1;
 
+        const clampPct = (v, fallback) => Math.min(99, Math.max(40, Number(v) || fallback));
+
         const normalizedHooks = Array.isArray(parsed.hooks) && parsed.hooks.length
           ? parsed.hooks.slice(0, 4).map((h) => {
               if (typeof h === 'string') return { title: h, badge: 'PRO TIP' };
@@ -2000,47 +2143,53 @@
             ];
 
         return {
-          viralScore: Math.min(100, Math.max(1, Number(parsed.viralScore) || 85)),
+          viralScore: Math.min(100, Math.max(1, Number(parsed.viralScore) || 88)),
+          hookStopScore: clampPct(parsed.hookStopScore, 91),
+          rewatchLoopScore: clampPct(parsed.rewatchLoopScore, 87),
+          commentBaitScore: clampPct(parsed.commentBaitScore, 89),
+          searchSeoScore: clampPct(parsed.searchSeoScore, 85),
+          bestPostingWindow: String(parsed.bestPostingWindow || '7:00 PM – 10:30 PM Local'),
           bestFrameIndex,
-          visualSummary: String(parsed.visualSummary || 'Visual scene analyzed for TikTok engagement.'),
-          retentionTip: String(parsed.retentionTip || 'Cut dead air in the first 1.5 seconds and align text reveal with the beat drop.'),
-          pinnedComment: String(parsed.pinnedComment || 'Which part surprised you most? Let me know below 👇'),
-          audioVibe: String(parsed.audioVibe || 'Upbeat 115–125 BPM trending lo-fi/pop beat; cut clips on every 2nd snare hit.'),
+          visualSummary: String(parsed.visualSummary || 'Visual scene analyzed for TikTok For-You-Page ranking.'),
+          retentionTip: String(parsed.retentionTip || 'Cut dead air in the first 1.2s and end mid-sentence so the final frame loops seamlessly into the opening hook.'),
+          pinnedComment: String(parsed.pinnedComment || 'Be honest: would you try this or skip it? 👇'),
+          audioVibe: String(parsed.audioVibe || 'Upbeat 118–126 BPM rhythmic track; cut scenes on every 2nd beat drop.'),
           seoKeywords: Array.isArray(parsed.seoKeywords) && parsed.seoKeywords.length
             ? parsed.seoKeywords.slice(0, 5).map(String)
-            : ['tiktok tutorial', 'viral aesthetic', 'step by step guide', 'hidden tips', 'must try'],
+            : ['tiktok viral hack', 'step by step tutorial', 'must try trend', 'hidden details', 'fyp aesthetic'],
           captions: Array.isArray(parsed.captions) && parsed.captions.length
             ? parsed.captions.slice(0, 3).map((c, i) => ({
-                style: String(c.style || ['Hook-Driven', 'Storytelling', 'Short & Punchy'][i] || 'Viral'),
+                style: String(c.style || ['3s Curiosity Hook', 'Completion & Loop Story', 'Search SEO Micro-Caption'][i] || 'Viral'),
                 text: String(c.text || '')
               }))
-            : [{ style: 'Hook-Driven', text: 'You need to see how this turned out 👀✨' }],
+            : [{ style: '3s Curiosity Hook', text: 'Nobody talks about this detail until you see the end 👀✨' }],
           hashtags: {
-            broad: Array.isArray(parsed.hashtags?.broad) ? parsed.hashtags.broad : ['#fyp', '#viral', '#foryou', '#trending'],
+            broad: Array.isArray(parsed.hashtags?.broad) ? parsed.hashtags.broad : ['#fyp', '#viral', '#foryou'],
             niche: Array.isArray(parsed.hashtags?.niche) ? parsed.hashtags.niche : ['#contentcreator', '#tiktoktips', '#aesthetic'],
-            community: Array.isArray(parsed.hashtags?.community) ? parsed.hashtags.community : ['#creatorcommunity', '#dailyvlog']
+            community: Array.isArray(parsed.hashtags?.community) ? parsed.hashtags.community : ['#creatorcommunity', '#mustwatch']
           },
           hooks: normalizedHooks
         };
       }
 
       async function runGeminiAnalysis() {
+        const currentKey = getActiveGeminiKey();
+        if (!currentKey) {
+          els.apiKeyModal.classList.remove('hidden');
+          showToast('Please paste your free Gemini API Key first.', 'error');
+          return;
+        }
+
         if (!state.aiVisualParts.length) {
           showToast('Please upload an image or video first.', 'error');
           return;
         }
 
-        const isHostedExternally = window.location.protocol.startsWith('http') && !window.location.hostname.includes('googleusercontent');
-        if (isHostedExternally && !getGeminiApiKey()) {
-          els.apiKeyModal.classList.remove('hidden');
-          showToast('Please enter your free Google Gemini API key first.', 'info');
-          return;
-        }
-
         const lang = els.langSelect.value;
         const tone = els.toneSelect.value;
+        const algoGoal = els.algoGoalSelect.value;
         const notes = els.contextInput.value.trim();
-        const cacheKey = `${state.mediaHash}|${lang}|${tone}|${notes}`;
+        const cacheKey = `${state.mediaHash}|${lang}|${tone}|${algoGoal}|${notes}`;
 
         if (aiCache.has(cacheKey)) {
           els.cacheBadge.classList.remove('hidden');
@@ -2053,38 +2202,50 @@
         els.generateBtn.disabled = true;
         els.genIcon.classList.add('hidden');
         els.genSpinner.classList.remove('hidden');
-        els.genBtnLabel.textContent = 'Analyzing Visuals...';
+        els.genBtnLabel.textContent = 'Computing TikTok FYP Algebra...';
 
         els.resultsEmpty.classList.add('hidden');
         els.resultsPanel.classList.add('hidden');
         els.resultsSkeleton.classList.remove('hidden');
 
         const prompt = `
-You are an elite TikTok Viral Growth Strategist and Creative Director.
+You are an elite TikTok For-You-Page (FYP) Algorithm Engineer & Viral Content Architect.
 Inspect the provided ${state.mediaType === 'video' ? '3 chronological keyframes (index 0 = Start 10%, index 1 = Middle 50%, index 2 = End 90%) from a TikTok video' : 'image for a TikTok post'}.
 
-Creator Settings:
+Apply TikTok's core recommendation algebra:
+- 3-Second Hook Retention Rate (stops thumb scroll immediately)
+- Completion Rate & Seamless Rewatch Loop Multiplier (110%+ watch time)
+- High-Velocity Engagement Signals (Comment-bait debates, Shares, Bookmarks/Saves)
+- TikTok Search Indexability (exact spoken/on-screen/caption keyword alignment)
+
+Creator Parameters:
 - Output Language: ${lang}
 - Content Tone: ${tone}
-- Context / Goal Booster: ${notes || 'None — infer directly from the visual content'}
+- Primary Algorithm Optimization Goal: ${algoGoal}
+- Context / Niche Booster: ${notes || 'None — infer directly from the visual scene'}
 
-Return a JSON object with:
-1. "viralScore": integer 1-100 rating scroll-stopping visual appeal & hook potential.
-2. "bestFrameIndex": integer (0, 1, or 2) picking which keyframe has the strongest composition and highest click-through potential for the 9:16 cover (use 0 for single images).
-3. "visualSummary": concise 1-2 sentence description of what is visible in the media.
-4. "retentionTip": 1 specific, actionable editing or pacing tip in ${lang} to boost watch time on this exact visual.
-5. "pinnedComment": 1 high-converting pinned first comment in ${lang} designed to spark replies.
-6. "audioVibe": concise recommendation in ${lang} for trending sound tempo/mood and edit pacing.
-7. "seoKeywords": array of 5 high-intent TikTok Search SEO phrases in ${lang} to speak aloud or place on-screen so TikTok indexes the post.
-8. "captions": array of 3 distinct TikTok captions in ${lang} matching "${tone}" and incorporating the Context/Goal Booster if provided:
-   - Item 1: style = "Hook-Driven" (curiosity gap opening)
-   - Item 2: style = "Storytelling" (relatable narrative + CTA)
-   - Item 3: style = "Short & Punchy" (high-impact micro-caption)
-9. "hashtags": object with 3 arrays of hashtags (each starting with "#"):
-   - "broad": 4 high-reach discovery tags
-   - "niche": 5 specific visual-topic tags
-   - "community": 4 audience/vibe tags
-10. "hooks": array of 4 paired cover hook objects in ${lang}, each with:
+Return a strict JSON object with:
+1. "viralScore": integer 1-100 composite FYP algorithm ranking score.
+2. "hookStopScore": integer 40-99 predicting 3-second thumb-stop rate.
+3. "rewatchLoopScore": integer 40-99 predicting completion & rewatch loop rate.
+4. "commentBaitScore": integer 40-99 predicting comment & save velocity.
+5. "searchSeoScore": integer 40-99 predicting TikTok Search discoverability.
+6. "bestPostingWindow": concise recommended posting time window (e.g., "7:30 PM – 10:30 PM Local").
+7. "bestFrameIndex": integer (0, 1, or 2) picking the highest-CTR cover keyframe (0 for single images).
+8. "visualSummary": concise 1-2 sentence audit of what is visible in the media.
+9. "retentionTip": 1 specific, tactical edit/loop formula in ${lang} tailored to "${algoGoal}".
+10. "pinnedComment": 1 high-converting pinned first comment in ${lang} engineered to trigger replies.
+11. "audioVibe": concise BPM, sound mood & beat-cut pacing advice in ${lang}.
+12. "seoKeywords": array of 5 high-intent TikTok Search SEO phrases in ${lang}.
+13. "captions": array of 3 algorithmic TikTok captions in ${lang} matching "${tone}" and "${algoGoal}":
+   - Item 1: style = "3s Curiosity Hook"
+   - Item 2: style = "Completion & Loop Story"
+   - Item 3: style = "Search SEO Micro-Caption"
+14. "hashtags": object with 3 arrays (each tag starting with "#"):
+   - "broad": 3 high-reach discovery tags
+   - "niche": 4 specific visual-topic tags
+   - "community": 3 high-intent audience tags
+15. "hooks": array of 4 paired cover hook objects in ${lang}, each with:
    - "title": ultra-punchy 2-to-5-word cover headline
    - "badge": short 1-to-2-word top pill badge (e.g., "PRO TIP", "PART 1", "MUST WATCH")
 `;
@@ -2097,6 +2258,11 @@ Return a JSON object with:
               type: 'OBJECT',
               properties: {
                 viralScore: { type: 'INTEGER' },
+                hookStopScore: { type: 'INTEGER' },
+                rewatchLoopScore: { type: 'INTEGER' },
+                commentBaitScore: { type: 'INTEGER' },
+                searchSeoScore: { type: 'INTEGER' },
+                bestPostingWindow: { type: 'STRING' },
                 bestFrameIndex: { type: 'INTEGER' },
                 visualSummary: { type: 'STRING' },
                 retentionTip: { type: 'STRING' },
@@ -2135,7 +2301,11 @@ Return a JSON object with:
                   }
                 }
               },
-              required: ['viralScore', 'bestFrameIndex', 'visualSummary', 'retentionTip', 'pinnedComment', 'audioVibe', 'seoKeywords', 'captions', 'hashtags', 'hooks']
+              required: [
+                'viralScore', 'hookStopScore', 'rewatchLoopScore', 'commentBaitScore', 'searchSeoScore',
+                'bestPostingWindow', 'bestFrameIndex', 'visualSummary', 'retentionTip', 'pinnedComment',
+                'audioVibe', 'seoKeywords', 'captions', 'hashtags', 'hooks'
+              ]
             }
           }
         };
@@ -2148,21 +2318,28 @@ Return a JSON object with:
           const kit = parseSafeGeminiJson(rawText);
           aiCache.set(cacheKey, kit);
           renderViralKit(kit);
-          showToast('Viral kit & cover hooks generated!', 'success');
+          showToast('TikTok FYP Algorithm & Viral Kit ready!', 'success');
         } catch (err) {
           els.resultsSkeleton.classList.add('hidden');
           els.resultsEmpty.classList.remove('hidden');
-          showToast('AI request failed. Check your API key or internet connection.', 'error');
+          if (err?.message === 'NO_API_KEY') {
+            showToast('Please paste your free Google Gemini API key first.', 'error');
+          } else if (String(err?.message || '').includes('HTTP_400') || String(err?.message || '').includes('HTTP_403')) {
+            els.apiKeyModal.classList.remove('hidden');
+            showToast('API key rejected or expired—please check your key in Set API Key.', 'error');
+          } else {
+            showToast('AI request failed. Please check connection and retry.', 'error');
+          }
         } finally {
           els.generateBtn.disabled = false;
           els.genIcon.classList.remove('hidden');
           els.genSpinner.classList.add('hidden');
-          els.genBtnLabel.textContent = 'Analyze Media & Generate Viral Kit';
+          els.genBtnLabel.textContent = 'Run TikTok Algorithm & Viral Kit';
         }
       }
 
       // =========================================================================
-      // 10. RENDER AI VIRAL KIT INTO UI
+      // 10. RENDER ALGORITHMIC VIRAL KIT INTO UI
       // =========================================================================
       function renderViralKit(kit) {
         state.lastResult = kit;
@@ -2172,7 +2349,19 @@ Return a JSON object with:
         els.resultsPanel.classList.remove('hidden');
 
         els.viralScoreVal.textContent = kit.viralScore;
+        els.bestTimeBadge.textContent = `🕒 ${kit.bestPostingWindow}`;
         els.visualSummaryText.textContent = kit.visualSummary;
+
+        // 4-Factor Algorithm Progress Bars
+        els.metricHookVal.textContent = `${kit.hookStopScore}%`;
+        els.metricHookBar.style.width = `${kit.hookStopScore}%`;
+        els.metricLoopVal.textContent = `${kit.rewatchLoopScore}%`;
+        els.metricLoopBar.style.width = `${kit.rewatchLoopScore}%`;
+        els.metricCommentVal.textContent = `${kit.commentBaitScore}%`;
+        els.metricCommentBar.style.width = `${kit.commentBaitScore}%`;
+        els.metricSeoVal.textContent = `${kit.searchSeoScore}%`;
+        els.metricSeoBar.style.width = `${kit.searchSeoScore}%`;
+
         els.retentionTipText.textContent = kit.retentionTip;
         els.pinnedCommentText.textContent = kit.pinnedComment;
         els.audioVibeText.textContent = kit.audioVibe;
@@ -2185,28 +2374,30 @@ Return a JSON object with:
           els.useAiPickBtn.classList.add('hidden');
         }
 
+        // SEO Search Phrases
         els.seoKeywordsList.innerHTML = '';
         kit.seoKeywords.forEach((kw) => {
           const chip = document.createElement('button');
           chip.type = 'button';
-          chip.className = 'px-2 py-0.5 rounded-md bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-medium transition';
+          chip.className = 'px-2 py-0.5 rounded-md bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-[11px] font-medium transition';
           chip.textContent = kw;
           chip.title = 'Click to copy SEO phrase';
           chip.addEventListener('click', () => copyText(kw, `Copied SEO phrase: "${kw}"`));
           els.seoKeywordsList.appendChild(chip);
         });
 
+        // 4 Paired Cover Hooks
         els.hooksGrid.innerHTML = '';
         kit.hooks.forEach((hookObj, i) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'text-left p-3 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 hover:border-tiktokCyan transition flex items-center justify-between gap-2 group';
+          btn.className = 'text-left p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/90 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 hover:border-teal-500 dark:hover:border-tiktokCyan transition flex items-center justify-between gap-2 group';
           btn.innerHTML = `
             <div class="min-w-0">
-              <span class="inline-block text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-tiktokRose/20 text-tiktokRose mb-1" dir="auto">${escapeHtml(hookObj.badge)}</span>
-              <div class="text-xs font-extrabold text-zinc-100 group-hover:text-tiktokCyan transition truncate" dir="auto">${escapeHtml(hookObj.title)}</div>
+              <span class="inline-block text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-tiktokRose/15 text-tiktokRose mb-1" dir="auto">${escapeHtml(hookObj.badge)}</span>
+              <div class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100 group-hover:text-teal-700 dark:group-hover:text-tiktokCyan transition truncate" dir="auto">${escapeHtml(hookObj.title)}</div>
             </div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-800 group-hover:bg-tiktokCyan group-hover:text-zinc-950 text-zinc-400 shrink-0 transition">Apply</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 group-hover:bg-teal-600 dark:group-hover:bg-tiktokCyan group-hover:text-white dark:group-hover:text-zinc-950 text-zinc-600 dark:text-zinc-400 shrink-0 transition">Apply</span>
           `;
           btn.addEventListener('click', () => {
             pushCoverHistory();
@@ -2230,41 +2421,44 @@ Return a JSON object with:
           }
         });
 
+        // 3 Captions
         els.captionsContainer.innerHTML = '';
         kit.captions.forEach((cap, idx) => {
           const utf16Len = cap.text.length;
           const card = document.createElement('div');
           card.dataset.capIdx = idx;
-          card.className = `caption-card p-3.5 rounded-xl bg-zinc-900/85 border ${idx === 0 ? 'border-tiktokCyan/60' : 'border-zinc-800 hover:border-zinc-700'} transition space-y-2 cursor-pointer`;
+          card.className = `caption-card p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/85 border ${idx === 0 ? 'border-teal-500 dark:border-tiktokCyan/60' : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'} transition space-y-2 cursor-pointer`;
           card.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-1.5">
                 <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-tiktokRose/15 text-tiktokRose border border-tiktokRose/30">
                   ${escapeHtml(cap.style)}
                 </span>
-                <span class="kit-active-pill ${idx === 0 ? '' : 'hidden'} text-[10px] font-semibold px-1.5 py-0.5 rounded bg-tiktokCyan/15 text-tiktokCyan">
+                <span class="kit-active-pill ${idx === 0 ? '' : 'hidden'} text-[10px] font-semibold px-1.5 py-0.5 rounded bg-teal-500/15 dark:bg-tiktokCyan/15 text-teal-800 dark:text-tiktokCyan">
                   ✓ Selected for Kit
                 </span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="text-[11px] font-mono ${utf16Len > 2200 ? 'text-tiktokRose' : 'text-zinc-500'}">${utf16Len} / 2200</span>
-                <button type="button" class="copy-cap-btn px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] font-semibold text-zinc-200 border border-zinc-700 transition">
+                <button type="button" class="copy-cap-btn px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-[11px] font-semibold text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 transition">
                   Copy
                 </button>
-                <button type="button" class="copy-full-btn px-2.5 py-1 rounded-lg bg-tiktokCyan/15 hover:bg-tiktokCyan/25 text-[11px] font-semibold text-tiktokCyan border border-tiktokCyan/35 transition">
+                <button type="button" class="copy-full-btn px-2.5 py-1 rounded-lg bg-teal-500/15 dark:bg-tiktokCyan/15 hover:bg-teal-500/25 dark:hover:bg-tiktokCyan/25 text-[11px] font-semibold text-teal-800 dark:text-tiktokCyan border border-teal-500/35 dark:border-tiktokCyan/35 transition">
                   Copy + Tags
                 </button>
               </div>
             </div>
-            <p class="text-xs sm:text-sm text-zinc-100 leading-relaxed whitespace-pre-line" dir="auto">${escapeHtml(cap.text)}</p>
+            <p class="text-xs sm:text-sm text-zinc-800 dark:text-zinc-100 leading-relaxed whitespace-pre-line" dir="auto">${escapeHtml(cap.text)}</p>
           `;
 
           card.addEventListener('click', (e) => {
             if (e.target.closest('button')) return;
             state.selectedCaptionIndex = idx;
             document.querySelectorAll('.caption-card').forEach((el, cIdx) => {
-              el.classList.toggle('border-tiktokCyan/60', cIdx === idx);
-              el.classList.toggle('border-zinc-800', cIdx !== idx);
+              el.classList.toggle('border-teal-500', cIdx === idx);
+              el.classList.toggle('dark:border-tiktokCyan/60', cIdx === idx);
+              el.classList.toggle('border-zinc-200', cIdx !== idx);
+              el.classList.toggle('dark:border-zinc-800', cIdx !== idx);
               el.querySelector('.kit-active-pill').classList.toggle('hidden', cIdx !== idx);
             });
           });
@@ -2281,14 +2475,15 @@ Return a JSON object with:
           els.captionsContainer.appendChild(card);
         });
 
+        // Categorized Hashtags (Auto-select optimal 5 by default for TikTok's 2026 algorithm)
         state.selectedHashtags.clear();
         state.allHashtags = [];
         els.hashtagsContainer.innerHTML = '';
 
         const groups = [
-          { key: 'broad', label: '🔥 Broad & Discovery', color: 'text-tiktokRose' },
-          { key: 'niche', label: '🎯 Niche Visual Topic', color: 'text-tiktokCyan' },
-          { key: 'community', label: '🌐 Community & Audience', color: 'text-amber-400' }
+          { key: 'broad', label: '🔥 Broad Discovery (FYP)', color: 'text-tiktokRose' },
+          { key: 'niche', label: '🎯 Niche Visual Topic', color: 'text-teal-700 dark:text-tiktokCyan' },
+          { key: 'community', label: '🌐 High-Intent Community', color: 'text-amber-600 dark:text-amber-400' }
         ];
 
         groups.forEach((grp) => {
@@ -2306,12 +2501,14 @@ Return a JSON object with:
           normalized.forEach((tag) => {
             if (state.allHashtags.includes(tag)) return;
             state.allHashtags.push(tag);
-            state.selectedHashtags.add(tag);
+            if (state.selectedHashtags.size < 5) {
+              state.selectedHashtags.add(tag);
+            }
 
             const pill = document.createElement('button');
             pill.type = 'button';
             pill.dataset.tag = tag;
-            pill.className = 'hashtag-pill px-2.5 py-1 rounded-full text-xs font-medium bg-zinc-800 text-zinc-100 border border-tiktokCyan/50 transition';
+            pill.className = 'hashtag-pill px-2.5 py-1 rounded-full text-xs font-medium transition';
             pill.textContent = tag;
 
             pill.addEventListener('click', () => {
@@ -2337,11 +2534,9 @@ Return a JSON object with:
         document.querySelectorAll('.hashtag-pill').forEach((pill) => {
           const active = state.selectedHashtags.has(pill.dataset.tag);
           if (active) {
-            pill.classList.add('bg-zinc-800', 'text-zinc-100', 'border-tiktokCyan/50');
-            pill.classList.remove('bg-zinc-900/50', 'text-zinc-500', 'border-zinc-800');
+            pill.className = 'hashtag-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-500/15 dark:bg-zinc-800 text-teal-900 dark:text-zinc-100 border border-teal-500/50 dark:border-tiktokCyan/50 transition';
           } else {
-            pill.classList.remove('bg-zinc-800', 'text-zinc-100', 'border-tiktokCyan/50');
-            pill.classList.add('bg-zinc-900/50', 'text-zinc-500', 'border-zinc-800');
+            pill.className = 'hashtag-pill px-2.5 py-1 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-900/50 text-zinc-500 border border-zinc-200 dark:border-zinc-800 transition';
           }
         });
         els.selectedTagsCount.textContent = state.selectedHashtags.size;
@@ -2350,6 +2545,13 @@ Return a JSON object with:
       // =========================================================================
       // 11. UI EVENT BINDINGS
       // =========================================================================
+      // Day / Night Toggle
+      els.themeToggleBtn.addEventListener('click', () => {
+        const isCurrentlyDark = document.documentElement.classList.contains('dark');
+        applyTheme(isCurrentlyDark ? 'light' : 'dark');
+      });
+
+      // Upload & Drag/Drop
       els.dropZone.addEventListener('click', () => els.fileInput.click());
       els.changeMediaBtn.addEventListener('click', () => els.fileInput.click());
       els.fileInput.addEventListener('change', (e) => {
@@ -2358,17 +2560,18 @@ Return a JSON object with:
 
       els.dropZone.addEventListener('dragover', (e) => {
         e.preventDefault();
-        els.dropZone.classList.add('border-tiktokCyan', 'bg-zinc-900');
+        els.dropZone.classList.add('border-teal-500', 'dark:border-tiktokCyan');
       });
       els.dropZone.addEventListener('dragleave', () => {
-        els.dropZone.classList.remove('border-tiktokCyan', 'bg-zinc-900');
+        els.dropZone.classList.remove('border-teal-500', 'dark:border-tiktokCyan');
       });
       els.dropZone.addEventListener('drop', (e) => {
         e.preventDefault();
-        els.dropZone.classList.remove('border-tiktokCyan', 'bg-zinc-900');
+        els.dropZone.classList.remove('border-teal-500', 'dark:border-tiktokCyan');
         if (e.dataTransfer.files?.[0]) handleMediaUpload(e.dataTransfer.files[0]);
       });
 
+      // Video Player & Timeline Scrubber
       els.videoPlayBtn.addEventListener('click', () => {
         if (els.videoPreview.paused) {
           els.videoPreview.play();
@@ -2399,9 +2602,7 @@ Return a JSON object with:
         btn.addEventListener('click', () => {
           const ratio = parseFloat(btn.dataset.seek);
           const dur = els.videoPreview.duration || 0;
-          if (dur > 0) {
-            els.videoPreview.currentTime = dur * ratio;
-          }
+          if (dur > 0) els.videoPreview.currentTime = dur * ratio;
         });
       });
 
@@ -2417,11 +2618,15 @@ Return a JSON object with:
         img.src = frame.dataUrl;
       });
 
+      // AI Trigger & Strategy Selectors
       els.generateBtn.addEventListener('click', runGeminiAnalysis);
       els.langSelect.addEventListener('change', () => {
         if (state.aiVisualParts.length) runGeminiAnalysis();
       });
       els.toneSelect.addEventListener('change', () => {
+        if (state.aiVisualParts.length) runGeminiAnalysis();
+      });
+      els.algoGoalSelect.addEventListener('change', () => {
         if (state.aiVisualParts.length) runGeminiAnalysis();
       });
 
@@ -2447,7 +2652,7 @@ Return a JSON object with:
         if (!state.allHashtags.length) return;
         state.selectedHashtags = new Set(state.allHashtags.slice(0, 5));
         syncHashtagPillStyles();
-        showToast('Selected top 5 hashtags!', 'info');
+        showToast('Selected optimal 5 hashtags!', 'info');
       });
 
       els.copyTagsBtn.addEventListener('click', () => {
@@ -2459,20 +2664,22 @@ Return a JSON object with:
         copyText(text, `Copied ${state.selectedHashtags.size} hashtags!`);
       });
 
+      // Inspector Tabs
       document.querySelectorAll('.inspector-tab').forEach((tab) => {
         tab.addEventListener('click', () => {
           document.querySelectorAll('.inspector-tab').forEach((t) => {
-            t.classList.remove('active', 'bg-zinc-800', 'text-white', 'shadow');
-            t.classList.add('text-zinc-400');
+            t.classList.remove('active', 'bg-white', 'dark:bg-zinc-800', 'text-zinc-900', 'dark:text-white', 'shadow-sm');
+            t.classList.add('text-zinc-500', 'dark:text-zinc-400');
           });
-          tab.classList.add('active', 'bg-zinc-800', 'text-white', 'shadow');
-          tab.classList.remove('text-zinc-400');
+          tab.classList.add('active', 'bg-white', 'dark:bg-zinc-800', 'text-zinc-900', 'dark:text-white', 'shadow-sm');
+          tab.classList.remove('text-zinc-500', 'dark:text-zinc-400');
 
           document.querySelectorAll('.inspector-panel').forEach((p) => p.classList.add('hidden'));
           $(`tab-${tab.dataset.tab}`).classList.remove('hidden');
         });
       });
 
+      // Cover Text, Presets & Safe-Zone Controls
       els.coverTitleInput.addEventListener('focus', pushCoverHistory);
       els.coverTitleInput.addEventListener('input', (e) => {
         state.cover.title = e.target.value;
@@ -2556,8 +2763,8 @@ Return a JSON object with:
       document.querySelectorAll('.swatch-btn').forEach((sw) => {
         sw.addEventListener('click', () => {
           pushCoverHistory();
-          document.querySelectorAll('.swatch-btn').forEach((s) => s.classList.remove('ring-2', 'ring-white'));
-          sw.classList.add('ring-2', 'ring-white');
+          document.querySelectorAll('.swatch-btn').forEach((s) => s.classList.remove('ring-2', 'ring-zinc-900', 'dark:ring-white'));
+          sw.classList.add('ring-2', 'ring-zinc-900', 'dark:ring-white');
           state.cover.accentColor = sw.dataset.color;
           els.accentColorInput.value = sw.dataset.color;
           scheduleRender();
@@ -2566,7 +2773,7 @@ Return a JSON object with:
 
       els.accentColorInput.addEventListener('focus', pushCoverHistory);
       els.accentColorInput.addEventListener('input', (e) => {
-        document.querySelectorAll('.swatch-btn').forEach((s) => s.classList.remove('ring-2', 'ring-white'));
+        document.querySelectorAll('.swatch-btn').forEach((s) => s.classList.remove('ring-2', 'ring-zinc-900', 'dark:ring-white'));
         state.cover.accentColor = e.target.value;
         scheduleRender();
       });
@@ -2590,11 +2797,11 @@ Return a JSON object with:
       document.querySelectorAll('.grade-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.grade-btn').forEach((b) => {
-            b.classList.remove('active', 'border-tiktokCyan', 'bg-tiktokCyan/15', 'text-white');
-            b.classList.add('border-zinc-800', 'bg-zinc-900', 'text-zinc-300');
+            b.classList.remove('active', 'border-teal-500', 'dark:border-tiktokCyan', 'bg-teal-500/15', 'dark:bg-tiktokCyan/15', 'text-zinc-900', 'dark:text-white');
+            b.classList.add('border-zinc-200', 'dark:border-zinc-800', 'bg-zinc-100', 'dark:bg-zinc-900', 'text-zinc-700', 'dark:text-zinc-300');
           });
-          btn.classList.add('active', 'border-tiktokCyan', 'bg-tiktokCyan/15', 'text-white');
-          btn.classList.remove('border-zinc-800', 'bg-zinc-900', 'text-zinc-300');
+          btn.classList.add('active', 'border-teal-500', 'dark:border-tiktokCyan', 'bg-teal-500/15', 'dark:bg-tiktokCyan/15', 'text-zinc-900', 'dark:text-white');
+          btn.classList.remove('border-zinc-200', 'dark:border-zinc-800', 'bg-zinc-100', 'dark:bg-zinc-900', 'text-zinc-700', 'dark:text-zinc-300');
 
           const g = GRADES[btn.dataset.grade];
           if (g) {
@@ -2676,22 +2883,24 @@ Return a JSON object with:
         }
       });
 
-      // API Key Settings Modal & Header Actions
+      // API Key Vault Modal
       function syncApiKeyBadge() {
-        const hasKey = Boolean(getGeminiApiKey());
+        const hasKey = Boolean(getActiveGeminiKey());
         if (els.apiKeyBtnLabel) {
           els.apiKeyBtnLabel.textContent = hasKey ? 'API Key ✓' : 'Set API Key';
         }
         if (els.apiKeyBtn) {
-          els.apiKeyBtn.classList.toggle('text-emerald-300', hasKey);
+          els.apiKeyBtn.classList.toggle('text-emerald-700', hasKey);
+          els.apiKeyBtn.classList.toggle('dark:text-emerald-300', hasKey);
           els.apiKeyBtn.classList.toggle('border-emerald-500/40', hasKey);
-          els.apiKeyBtn.classList.toggle('text-amber-300', !hasKey);
+          els.apiKeyBtn.classList.toggle('text-amber-700', !hasKey);
+          els.apiKeyBtn.classList.toggle('dark:text-amber-300', !hasKey);
           els.apiKeyBtn.classList.toggle('border-amber-500/40', !hasKey);
         }
       }
 
       els.apiKeyBtn.addEventListener('click', () => {
-        els.apiKeyInput.value = getGeminiApiKey();
+        els.apiKeyInput.value = getActiveGeminiKey();
         els.apiKeyModal.classList.remove('hidden');
       });
       els.closeApiModalBtn.addEventListener('click', () => {
@@ -2703,17 +2912,17 @@ Return a JSON object with:
       els.saveApiKeyBtn.addEventListener('click', () => {
         const val = els.apiKeyInput.value.trim();
         try {
-          localStorage.setItem('tiktok_studio_gemini_key', val);
+          localStorage.setItem(STORAGE_KEY_NAME, val);
         } catch (_) {}
         syncApiKeyBadge();
         els.apiKeyModal.classList.add('hidden');
-        showToast(val ? 'Gemini API key saved in your browser!' : 'API key cleared.', 'success');
+        showToast(val ? 'Gemini API key saved privately in browser!' : 'API key cleared.', 'success');
         if (val && state.aiVisualParts.length) runGeminiAnalysis();
       });
       els.clearApiKeyBtn.addEventListener('click', () => {
         els.apiKeyInput.value = '';
         try {
-          localStorage.removeItem('tiktok_studio_gemini_key');
+          localStorage.removeItem(STORAGE_KEY_NAME);
         } catch (_) {}
         syncApiKeyBadge();
         showToast('Saved API key removed.', 'info');
@@ -2781,7 +2990,8 @@ Return a JSON object with:
         showToast('Studio reset to defaults.', 'info');
       });
 
-      // Initialize Lucide icons & initial canvas render
+      // Initialize theme, icons, API key status & initial canvas render
+      initTheme();
       window.addEventListener('load', () => {
         if (window.lucide) lucide.createIcons();
         syncApiKeyBadge();
